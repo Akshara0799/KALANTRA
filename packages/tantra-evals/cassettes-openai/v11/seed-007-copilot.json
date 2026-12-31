@@ -1,0 +1,72 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "music_generation"
+     ],
+     "references": [],
+     "summary": "Generate emotional background music suitable for the video."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1137,
+     "outputTokens": 61,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000072
+    },
+    "latencyMs": 5071
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Generate emotional background music for the 42-second video.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_music",
+       "inputJson": "{\"prompt\":\"Emotional cinematic instrumental background music for a video: warm piano, gentle swelling strings, subtle ambient textures, heartfelt and uplifting without overpowering the visuals; build gradually and resolve softly.\",\"durationSec\":42,\"mood\":\"emotional, heartfelt, uplifting\",\"instrumentalOnly\":true}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": "The music will be generated in the media bin. There is no audio track in the project, so it cannot be placed on the timeline yet."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4231,
+     "outputTokens": 295,
+     "cacheReadTokens": 4016,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000105
+    },
+    "latencyMs": 13629
+   }
+  ]
+ }
+]

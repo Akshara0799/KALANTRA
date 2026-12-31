@@ -1,0 +1,72 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "image_generation"
+     ],
+     "references": [],
+     "summary": "Generate an image of a futuristic city at night."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1153,
+     "outputTokens": 156,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000522
+    },
+    "latencyMs": 1607
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Create an image showing a futuristic city at night.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_image",
+       "inputJson": "{\"prompt\":\"A futuristic city skyline at night, glowing neon signs, cinematic wide shot\",\"aspectRatio\":\"16:9\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4224,
+     "outputTokens": 131,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001252
+    },
+    "latencyMs": 987
+   }
+  ]
+ }
+]

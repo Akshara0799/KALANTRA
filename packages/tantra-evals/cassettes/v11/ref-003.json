@@ -1,0 +1,100 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "stock-music.wav",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M3"
+       ]
+      },
+      {
+       "text": "A1",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T2"
+       ]
+      },
+      {
+       "text": "the current music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Append the stock-music.wav asset to track A1 after the existing Background Music clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1159,
+     "outputTokens": 342,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000803
+    },
+    "latencyMs": 1823
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Add stock-music.wav to the end of the current background music.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\": \"M3\", \"track\": \"T2\", \"startSec\": 23}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3813,
+     "outputTokens": 261,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001345
+    },
+    "latencyMs": 1224
+   }
+  ]
+ }
+]

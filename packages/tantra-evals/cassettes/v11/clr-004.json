@@ -1,0 +1,77 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Trim the background music clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1147,
+     "outputTokens": 212,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000605
+    },
+    "latencyMs": 1207
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "clarify",
+     "goal": "Trim the background music (C3)",
+     "steps": [],
+     "question": "How much time would you like to trim from the background music (C3), and should it be from the start or the end?",
+     "reason": "missing_parameter",
+     "candidates": [
+      "C3"
+     ],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3775,
+     "outputTokens": 498,
+     "cacheReadTokens": 1755,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001296
+    },
+    "latencyMs": 1862
+   }
+  ]
+ }
+]

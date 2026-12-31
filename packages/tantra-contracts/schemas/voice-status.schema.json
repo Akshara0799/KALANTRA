@@ -1,0 +1,64 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/voice-status.schema.json",
+  "title": "VoiceStatus",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 2 gateway produces",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "transcription": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "model"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when no speech-to-text provider is configured; the client then uses the browser's recognizer."
+    },
+    "speech": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "defaultVoiceId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "model",
+            "defaultVoiceId"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when no text-to-speech provider is configured; the client then uses the browser's voices."
+    }
+  },
+  "required": [
+    "transcription",
+    "speech"
+  ]
+}

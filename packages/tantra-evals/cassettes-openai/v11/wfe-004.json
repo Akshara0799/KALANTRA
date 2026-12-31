@@ -1,0 +1,75 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Split the Demo clip at each whole-second mark from 9 through 20 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1261,
+     "outputTokens": 106,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00009
+    },
+    "latencyMs": 4415
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "answer",
+     "goal": "Split the demo at every second from 9 through 20.",
+     "steps": [],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": "That requires 12 split operations, but I can plan at most 10 steps at a time. Please split the request into two parts—for example, 9–17 seconds first, then 18–20 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3752,
+     "outputTokens": 252,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000098
+    },
+    "latencyMs": 11441
+   }
+  ]
+ }
+]

@@ -1,0 +1,79 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "speech_lookup",
+      "timeline_edit"
+     ],
+     "references": [],
+     "summary": "Find the section where you talk about pricing and move it to the very beginning of the timeline."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1363,
+     "outputTokens": 48,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00008
+    },
+    "latencyMs": 2494
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Move the pricing section to the very beginning of the timeline.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\":\"C3\",\"atSec\":46}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.move_clip",
+       "inputJson": "{\"clip\":\"@s1.right\",\"toStartSec\":0,\"onOverlap\":\"insert\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4130,
+     "outputTokens": 411,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 3566,
+     "costUsd": 0.000354
+    },
+    "latencyMs": 10068
+   }
+  ]
+ }
+]

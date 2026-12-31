@@ -1,0 +1,344 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/media-job-request.schema.json",
+  "title": "MediaJobRequest",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 4 produces, Person 2/3 execute",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable project identifier (editor)."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Same key = same job. Re-submitting after a crash must not create a second paid job."
+        },
+        "maxCostUsd": {
+          "description": "Hard cap; the job service rejects jobs estimated above it.",
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "image.generate"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 4000
+            },
+            "aspectRatio": {
+              "default": "16:9",
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "21:9"
+              ]
+            },
+            "style": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "referenceAssetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable media asset identifier (editor / asset service)."
+            },
+            "count": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "prompt"
+          ]
+        }
+      },
+      "required": [
+        "projectId",
+        "idempotencyKey",
+        "kind",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable project identifier (editor)."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Same key = same job. Re-submitting after a crash must not create a second paid job."
+        },
+        "maxCostUsd": {
+          "description": "Hard cap; the job service rejects jobs estimated above it.",
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "video.generate"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 4000
+            },
+            "aspectRatio": {
+              "default": "16:9",
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16"
+              ]
+            },
+            "durationSeconds": {
+              "default": 5,
+              "description": "Whole seconds, 3 to 15 (Gemini Omni). The Veo fallback makes only 5 to 8.",
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 15
+            },
+            "referenceAssetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable media asset identifier (editor / asset service)."
+            }
+          },
+          "required": [
+            "prompt"
+          ]
+        }
+      },
+      "required": [
+        "projectId",
+        "idempotencyKey",
+        "kind",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable project identifier (editor)."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Same key = same job. Re-submitting after a crash must not create a second paid job."
+        },
+        "maxCostUsd": {
+          "description": "Hard cap; the job service rejects jobs estimated above it.",
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "music.generate"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 2000
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 5000,
+              "maximum": 300000
+            },
+            "mood": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "genre": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "tempoBpm": {
+              "type": "integer",
+              "minimum": 40,
+              "maximum": 220
+            },
+            "instrumentalOnly": {
+              "default": true,
+              "type": "boolean"
+            },
+            "basedOnAssetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable media asset identifier (editor / asset service)."
+            }
+          },
+          "required": [
+            "prompt",
+            "durationMs"
+          ]
+        }
+      },
+      "required": [
+        "projectId",
+        "idempotencyKey",
+        "kind",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable project identifier (editor)."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Same key = same job. Re-submitting after a crash must not create a second paid job."
+        },
+        "maxCostUsd": {
+          "description": "Hard cap; the job service rejects jobs estimated above it.",
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "audio.cleanup"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable media asset identifier (editor / asset service)."
+            },
+            "operations": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "noise_reduction",
+                  "speech_enhancement",
+                  "loudness_normalisation",
+                  "hum_removal",
+                  "hiss_reduction"
+                ]
+              }
+            },
+            "strength": {
+              "default": "medium",
+              "type": "string",
+              "enum": [
+                "light",
+                "medium",
+                "strong"
+              ]
+            }
+          },
+          "required": [
+            "assetId",
+            "operations"
+          ]
+        }
+      },
+      "required": [
+        "projectId",
+        "idempotencyKey",
+        "kind",
+        "params"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable project identifier (editor)."
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Same key = same job. Re-submitting after a crash must not create a second paid job."
+        },
+        "maxCostUsd": {
+          "description": "Hard cap; the job service rejects jobs estimated above it.",
+          "type": "number",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "speech.transcribe"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable media asset identifier (editor / asset service)."
+            },
+            "language": {
+              "description": "BCP-47 hint; auto-detect when omitted.",
+              "type": "string"
+            },
+            "wordTimestamps": {
+              "default": false,
+              "type": "boolean"
+            },
+            "diarize": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "assetId"
+          ]
+        }
+      },
+      "required": [
+        "projectId",
+        "idempotencyKey",
+        "kind",
+        "params"
+      ]
+    }
+  ]
+}

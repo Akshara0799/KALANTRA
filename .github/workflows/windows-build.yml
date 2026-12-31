@@ -1,0 +1,111 @@
+# Windows demo build: kalantra.exe with Tantra's panel built in (apps/kalantra/build.rs), as a
+# portable zip to download from the run (Actions > "Windows demo build" > the run > Artifacts).
+# Started by hand only ("Run workflow"), because a release build takes a long time.
+#
+# Not a release: no installer and no code signing (packaging/windows/package.ps1 does those,
+# with WiX and the signing secrets), and no Kokoro natural voices (the neural-voices feature).
+# Windows may warn that the app is from an unknown publisher.
+#
+# Actions are pinned to full commit SHAs (the version tag is in the comment), as in tantra-ci.yml.
+name: Windows demo build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      TARGET: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.26.0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Tantra's panel (built into the executable)
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @kalantra/tantra-kalantra build
+
+      - name: Rust toolchain (the workspace needs 1.95 or later)
+        run: |
+          rustup toolchain install stable --profile minimal --target $env:TARGET
+          rustup default stable
+          rustc --version
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: windows-demo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: windows-demo-
+
+      - name: Build kalantra and kalantra-cli (release)
+        env:
+          # Fails the build if the panel bundle is missing, so the zip always has Tantra.
+          KALANTRA_REQUIRE_TANTRA_PANEL: "1"
+          KALANTRA_BUILD_CHANNEL: stable
+          # Static C runtime, as package.ps1 builds it: no Visual C++ redistributable needed.
+          CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --locked -p kalantra -p kalantra-cli --target $env:TARGET
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $name = "kalantra-$($env:GITHUB_SHA.Substring(0, 7))-windows-x64-portable"
+          $out = Join-Path $env:RUNNER_TEMP $name
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item "target/$env:TARGET/release/kalantra.exe", "target/$env:TARGET/release/kalantra-cli.exe" $out
+          foreach ($f in 'README.md', 'LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE') {
+            if (Test-Path $f) { Copy-Item $f $out }
+          }
+          # Keeps preferences and logs in .\data next to the exe (as package.ps1's portable zip).
+          Set-Content -Encoding ascii -Path (Join-Path $out 'portable.txt') -Value @(
+            'Kalantra portable: preferences, presets, logs and crash recovery are kept in the data folder',
+            'next to kalantra.exe. Delete this file to use %APPDATA%\Kalantra instead.'
+          )
+          Set-Content -Encoding utf8 -Path (Join-Path $out 'TANTRA.txt') -Value @(
+            'Tantra, the AI editing assistant, is the panel on the right of the window.',
+            '',
+            'Keys: Ctrl+Alt+Shift+T moves the keyboard to Tantra and back (F6 in the panel also goes back);',
+            'Ctrl+Alt+Shift+H hides or shows the panel. It shows when the window is at least 1300 points wide.',
+            '',
+            'Out of the box Tantra uses its demo model: scripted replies to fixed phrasings, no AI and no network.',
+            'For the AI model and real media, run the Tantra gateway from the repository (docs/tantra/INTEGRATION.md)',
+            'with TANTRA_ALLOWED_ORIGINS=http://tantra.localhost, and start the app with KALANTRA_TANTRA_MODEL=gateway.',
+            'The panel''s Licences button lists the',
+            'open-source packages it contains.'
+          )
+          "name=$name" >> $env:GITHUB_OUTPUT
+          "dir=$out" >> $env:GITHUB_OUTPUT
+          Get-ChildItem $out | Format-Table Name, Length
+        id: zip
+
+      - name: Smoke check the CLI
+        run: target/${{ env.TARGET }}/release/kalantra-cli.exe --version
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.zip.outputs.name }}
+          path: ${{ steps.zip.outputs.dir }}
+          retention-days: 14
+          if-no-files-found: error

@@ -1,0 +1,75 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the selected clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Split the selected clip at 50 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1257,
+     "outputTokens": 122,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000093
+    },
+    "latencyMs": 4061
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "clarify",
+     "goal": "Split the selected Demo clip at 50 seconds.",
+     "steps": [],
+     "question": "The Demo clip runs from 8 to 23 seconds, so 50 seconds is outside it. At what time between 8 and 23 seconds should I split it?",
+     "reason": "out_of_range",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3749,
+     "outputTokens": 166,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000076
+    },
+    "latencyMs": 6357
+   }
+  ]
+ }
+]

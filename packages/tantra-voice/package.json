@@ -1,0 +1,32 @@
+{
+  "name": "@kalantra/tantra-voice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Voice for Tantra (ADR 0011): speech input and output through the gateway or the browser, spoken text, tones, and a controller over TantraSession. Ported from the VOICE branch (tantra-voice-copilot).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx"
+  ],
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "dependencies": {
+    "@kalantra/tantra-contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@kalantra/tantra-core": "workspace:*"
+  }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the last clip on V1",
+       "kind": "clip",
+       "form": "positional",
+       "plural": false,
+       "candidates": [
+        "C4"
+       ]
+      }
+     ],
+     "summary": "Fade out the clip C4 on track V1."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1271,
+     "outputTokens": 199,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000616
+    },
+    "latencyMs": 1248
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Fade out the last clip on V1.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\": \"C4\", \"edge\": \"out\", \"type\": \"fade_out\", \"durationSec\": 1}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3903,
+     "outputTokens": 97,
+     "cacheReadTokens": 1763,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000725
+    },
+    "latencyMs": 922
+   }
+  ]
+ }
+]

@@ -1,0 +1,99 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/editor-event.schema.json",
+  "title": "EditorEvent",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 1 produces, Person 4 reads",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "project.changed"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "user",
+            "tantra",
+            "system"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "revision",
+        "origin"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "transaction.finished"
+        },
+        "txId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Edit transaction identifier (editor)."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "committed",
+            "rolled_back"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "txId",
+        "outcome",
+        "revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "selection.changed"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "project.closed"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  ]
+}

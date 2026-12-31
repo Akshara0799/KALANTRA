@@ -1,0 +1,100 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "stock-music.wav",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M3"
+       ]
+      },
+      {
+       "text": "A1",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T2"
+       ]
+      },
+      {
+       "text": "the current music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Append stock-music.wav to the end of the existing background music clip on track A1."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1160,
+     "outputTokens": 348,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000812
+    },
+    "latencyMs": 1287
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Place stock-music.wav on A1 after the current music ends.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"M3\",\"track\":\"T2\",\"startSec\":23}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3814,
+     "outputTokens": 376,
+     "cacheReadTokens": 1757,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001122
+    },
+    "latencyMs": 1595
+   }
+  ]
+ }
+]

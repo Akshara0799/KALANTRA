@@ -1,0 +1,37 @@
+{
+  "name": "kalantra-tantra",
+  "private": true,
+  "type": "module",
+  "description": "Tantra, the AI editing assistant for Kalantra (Person 4 workspace).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/tantra-playground/tsconfig.json && tsc -p apps/tantra-kalantra/tsconfig.json && tsc -p backend-ts/tsconfig.json --noEmit && tsc -p apps/tantra-media-workbench/tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "schemas": "pnpm --filter @kalantra/tantra-contracts schemas",
+    "build:packages": "node scripts/build-packages.mjs",
+    "check:packages": "node scripts/check-packages.mjs",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "eval": "tsx packages/tantra-evals/src/cli.ts",
+    "demo": "tsx packages/tantra-evals/src/demo-cli.ts",
+    "gateway": "pnpm --filter @kalantra/tantra-gateway dev",
+    "playground": "pnpm --filter @kalantra/tantra-playground dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

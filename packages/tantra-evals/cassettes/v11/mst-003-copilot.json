@@ -1,0 +1,88 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Trim one second from both the start and end of the intro clip and apply a fade-in effect to it."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1159,
+     "outputTokens": 207,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.0006
+    },
+    "latencyMs": 17480
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Trim one second off both ends of the Intro clip (C1) and add a fade-in transition.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.trim_clip",
+       "inputJson": "{\"clip\": \"C1\", \"trimStartSec\": 1, \"trimEndSec\": 1, \"ripple\": false}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\": \"C1\", \"edge\": \"in\", \"type\": \"fade_in\", \"durationSec\": 1}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3787,
+     "outputTokens": 1042,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00251
+    },
+    "latencyMs": 6647
+   }
+  ]
+ }
+]

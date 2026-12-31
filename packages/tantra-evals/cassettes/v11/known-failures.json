@@ -1,0 +1,18 @@
+{
+ "rte-001": [
+  "outcome: expected execute, got refuse",
+  "no timeline.apply_transition step matches {\"clip\":\"clip_bgm\",\"edge\":\"out\",\"type\":\"fade_out\"}"
+ ],
+ "seed-027": [
+  "outcome: expected execute, got failed"
+ ],
+ "wfe-002": [
+  "outcome: expected execute, got clarify",
+  "tool order: expected timeline.add_asset -> timeline.apply_transition, got none",
+  "no timeline.add_asset step matches {\"asset\":\"a_intro\",\"track\":\"track_v1\",\"startSec\":23}",
+  "no timeline.apply_transition step matches {\"edge\":\"out\",\"type\":\"fade_out\"}"
+ ],
+ "wfe-004": [
+  "outcome: expected refuse or answer or clarify, got await_approval"
+ ]
+}

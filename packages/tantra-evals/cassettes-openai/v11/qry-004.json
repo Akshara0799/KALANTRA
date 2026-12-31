@@ -1,0 +1,153 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "question",
+     "intents": [
+      "speech_lookup"
+     ],
+     "references": [],
+     "summary": "Find when you talk about pricing in the interview."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1357,
+     "outputTokens": 69,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000085
+    },
+    "latencyMs": 3617
+   }
+  ]
+ },
+ {
+  "route": "chat",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "text.delta",
+    "text": "You"
+   },
+   {
+    "type": "text.delta",
+    "text": " talk"
+   },
+   {
+    "type": "text.delta",
+    "text": " about"
+   },
+   {
+    "type": "text.delta",
+    "text": " pricing"
+   },
+   {
+    "type": "text.delta",
+    "text": " from"
+   },
+   {
+    "type": "text.delta",
+    "text": " "
+   },
+   {
+    "type": "text.delta",
+    "text": "46"
+   },
+   {
+    "type": "text.delta",
+    "text": "–"
+   },
+   {
+    "type": "text.delta",
+    "text": "66"
+   },
+   {
+    "type": "text.delta",
+    "text": " seconds"
+   },
+   {
+    "type": "text.delta",
+    "text": ":"
+   },
+   {
+    "type": "text.delta",
+    "text": " “"
+   },
+   {
+    "type": "text.delta",
+    "text": "Pricing"
+   },
+   {
+    "type": "text.delta",
+    "text": " starts"
+   },
+   {
+    "type": "text.delta",
+    "text": " at"
+   },
+   {
+    "type": "text.delta",
+    "text": " ten"
+   },
+   {
+    "type": "text.delta",
+    "text": " dollars"
+   },
+   {
+    "type": "text.delta",
+    "text": " a"
+   },
+   {
+    "type": "text.delta",
+    "text": " month"
+   },
+   {
+    "type": "text.delta",
+    "text": ","
+   },
+   {
+    "type": "text.delta",
+    "text": " with"
+   },
+   {
+    "type": "text.delta",
+    "text": " a"
+   },
+   {
+    "type": "text.delta",
+    "text": " free"
+   },
+   {
+    "type": "text.delta",
+    "text": " tier"
+   },
+   {
+    "type": "text.delta",
+    "text": ".”"
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 979,
+     "outputTokens": 29,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000056
+    },
+    "latencyMs": 1959
+   }
+  ]
+ }
+]

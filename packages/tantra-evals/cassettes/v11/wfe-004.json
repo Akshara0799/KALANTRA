@@ -1,0 +1,136 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Split the Demo clip C2 at every second between 9 and 20 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1158,
+     "outputTokens": 212,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000607
+    },
+    "latencyMs": 1505
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Split the demo clip (C2) at every second from 9 to 18 seconds.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"C2\", \"atSec\": 9}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s1.right\", \"atSec\": 10}",
+       "origin": "user"
+      },
+      {
+       "id": "s3",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s2.right\", \"atSec\": 11}",
+       "origin": "user"
+      },
+      {
+       "id": "s4",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s3.right\", \"atSec\": 12}",
+       "origin": "user"
+      },
+      {
+       "id": "s5",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s4.right\", \"atSec\": 13}",
+       "origin": "user"
+      },
+      {
+       "id": "s6",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s5.right\", \"atSec\": 14}",
+       "origin": "user"
+      },
+      {
+       "id": "s7",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s6.right\", \"atSec\": 15}",
+       "origin": "user"
+      },
+      {
+       "id": "s8",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s7.right\", \"atSec\": 16}",
+       "origin": "user"
+      },
+      {
+       "id": "s9",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s8.right\", \"atSec\": 17}",
+       "origin": "user"
+      },
+      {
+       "id": "s10",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"@s9.right\", \"atSec\": 18}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3786,
+     "outputTokens": 2080,
+     "cacheReadTokens": 1755,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.003672
+    },
+    "latencyMs": 5724
+   }
+  ]
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "the music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      },
+      {
+       "text": "the music",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M2"
+       ]
+      }
+     ],
+     "summary": "Lower the music clip’s volume to 40%."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1192,
+     "outputTokens": 215,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000113
+    },
+    "latencyMs": 7510
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Lower the music clip to 40% volume.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.set_clip_volume",
+       "inputJson": "{\"clip\":\"C2\",\"volumePercent\":40}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2337,
+     "outputTokens": 99,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00005
+    },
+    "latencyMs": 7859
+   }
+  ]
+ }
+]

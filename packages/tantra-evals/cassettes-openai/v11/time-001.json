@@ -1,0 +1,88 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "this clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Trim 2 seconds from the end of the selected clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1148,
+     "outputTokens": 87,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000079
+    },
+    "latencyMs": 5045
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Remove the final 2 seconds from the clip.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\":\"C1\",\"atSec\":8.01}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\":[\"@s1.right\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3639,
+     "outputTokens": 319,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000109
+    },
+    "latencyMs": 12305
+   }
+  ]
+ }
+]

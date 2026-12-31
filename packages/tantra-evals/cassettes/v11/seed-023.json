@@ -1,0 +1,78 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "unsupported",
+     "intents": [
+      "unsupported"
+     ],
+     "references": [
+      {
+       "text": "my clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+       ]
+      }
+     ],
+     "summary": "The user requested a 3D animated dragon video, which is not currently a supported capability."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1155,
+     "outputTokens": 258,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000676
+    },
+    "latencyMs": 2018
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "unsupported",
+     "goal": "Generate a 3D animated dragon flying over my clip.",
+     "steps": [],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": "I cannot generate 3D animations, but I can help you edit your existing clips. I have tools to trim, split, add transitions, manage audio levels, and incorporate existing media assets."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1831,
+     "outputTokens": 85,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000585
+    },
+    "latencyMs": 908
+   }
+  ]
+ }
+]

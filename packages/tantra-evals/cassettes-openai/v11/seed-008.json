@@ -1,0 +1,121 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "this voice recording",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C4"
+       ]
+      }
+     ],
+     "summary": "Make the selected voice recording clearer and reduce its background noise."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1258,
+     "outputTokens": 134,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000096
+    },
+    "latencyMs": 5063
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Make the voice recording clearer and reduce its background noise.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"C4\",\"operations\":[\"noise_reduction\",\"speech_enhancement\"],\"strength\":\"medium\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2391,
+     "outputTokens": 143,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000063
+    },
+    "latencyMs": 7914
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Make the voice recording clearer and reduce its background noise.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"M4\",\"operations\":[\"noise_reduction\",\"speech_enhancement\"],\"strength\":\"medium\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2520,
+     "outputTokens": 128,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000066
+    },
+    "latencyMs": 8695
+   }
+  ]
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro clip",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      },
+      {
+       "text": "that same intro clip",
+       "kind": "clip",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Delete the Intro clip and move it to the end of the sequence."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1162,
+     "outputTokens": 249,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000664
+    },
+    "latencyMs": 1403
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Reorder the timeline so the intro clip is at the end",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.move_clip",
+       "inputJson": "{\"clip\": \"C2\", \"toStartSec\": 0, \"onOverlap\": \"insert\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3805,
+     "outputTokens": 1932,
+     "cacheReadTokens": 1757,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.003454
+    },
+    "latencyMs": 5409
+   }
+  ]
+ }
+]

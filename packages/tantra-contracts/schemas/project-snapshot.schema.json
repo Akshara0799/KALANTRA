@@ -1,0 +1,833 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/project-snapshot.schema.json",
+  "title": "ProjectSnapshot",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 1 produces, Person 4 reads",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "0.3.0",
+      "type": "string"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Monotonic edit counter. Any committed change increments it; used for staleness checks."
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable project identifier (editor)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project name (untrusted text)"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "sequence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable sequence/timeline identifier (editor)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Sequence name (untrusted text)"
+        },
+        "rate": {
+          "type": "object",
+          "properties": {
+            "num": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "den": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "num",
+            "den"
+          ],
+          "description": "Sequence frame rate; all Frame values use it."
+        },
+        "width": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "height": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sampleRate": {
+          "default": 48000,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "durationFrames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "End of the last clip on any track."
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "description": "Stable track identifier (editor)."
+              },
+              "name": {
+                "type": "string",
+                "description": "Track name, e.g. 'V1' (untrusted text)"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "video",
+                  "audio",
+                  "caption"
+                ]
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Order within its kind; V1 = 0."
+              },
+              "locked": {
+                "default": false,
+                "type": "boolean"
+              },
+              "muted": {
+                "default": false,
+                "type": "boolean"
+              },
+              "hidden": {
+                "default": false,
+                "type": "boolean"
+              },
+              "clips": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "description": "Stable timeline clip identifier (editor)."
+                    },
+                    "kind": {
+                      "default": "media",
+                      "type": "string",
+                      "enum": [
+                        "media",
+                        "title"
+                      ]
+                    },
+                    "assetId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128,
+                          "description": "Stable media asset identifier (editor / asset service)."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Null for clips without media, e.g. titles."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Clip display label, e.g. 'Intro' (untrusted text)"
+                    },
+                    "startFrame": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Position on the sequence, in sequence frames."
+                    },
+                    "durationFrames": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Positive integer frame count."
+                    },
+                    "sourceInFrame": {
+                      "default": 0,
+                      "description": "Offset into the source, in sequence frames.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "speed": {
+                      "default": 1,
+                      "description": "Playback rate; 1 = normal.",
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "volumePercent": {
+                      "default": 100,
+                      "description": "100 = unity gain.",
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 200
+                    },
+                    "muted": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "effects": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Effect type key from the effects registry, e.g. 'color.basic'."
+                          },
+                          "enabled": {
+                            "default": true,
+                            "type": "boolean"
+                          },
+                          "params": {
+                            "default": {},
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {}
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    },
+                    "transitionIn": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "cross_dissolve",
+                            "fade_in",
+                            "fade_out",
+                            "dip_to_black"
+                          ]
+                        },
+                        "durationFrames": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991,
+                          "description": "Positive integer frame count."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "durationFrames"
+                      ]
+                    },
+                    "transitionOut": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "cross_dissolve",
+                            "fade_in",
+                            "fade_out",
+                            "dip_to_black"
+                          ]
+                        },
+                        "durationFrames": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991,
+                          "description": "Positive integer frame count."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "durationFrames"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Title text (untrusted text)"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "assetId",
+                    "startFrame",
+                    "durationFrames"
+                  ],
+                  "description": "A clip placed on a track."
+                },
+                "description": "Sorted by startFrame; clips on one track never overlap."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "index",
+              "clips"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "rate",
+        "width",
+        "height",
+        "durationFrames",
+        "tracks"
+      ],
+      "description": "The active sequence. Multi-sequence projects expose the open one."
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Stable media asset identifier (editor / asset service)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Asset display name (untrusted text)"
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "video",
+              "image",
+              "audio"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "imported",
+              "generated",
+              "processed"
+            ],
+            "description": "imported = user media; generated = created by an AI model; processed = derived from another asset."
+          },
+          "status": {
+            "default": "online",
+            "type": "string",
+            "enum": [
+              "online",
+              "offline",
+              "missing",
+              "processing"
+            ]
+          },
+          "derivedFromAssetId": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "description": "Stable media asset identifier (editor / asset service)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "rate": {
+                    "type": "object",
+                    "properties": {
+                      "num": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "den": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "num",
+                      "den"
+                    ],
+                    "description": "Exact rate as a fraction: num/den per second (e.g. 30000/1001 for 29.97 fps)."
+                  }
+                },
+                "required": [
+                  "value",
+                  "rate"
+                ],
+                "description": "Integer time value at its own rate (value / rate seconds)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Source duration at the asset's own rate; null for stills."
+          },
+          "video": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "rate": {
+                "type": "object",
+                "properties": {
+                  "num": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "den": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "num",
+                  "den"
+                ],
+                "description": "Exact rate as a fraction: num/den per second (e.g. 30000/1001 for 29.97 fps)."
+              }
+            },
+            "required": [
+              "width",
+              "height",
+              "rate"
+            ]
+          },
+          "audio": {
+            "type": "object",
+            "properties": {
+              "sampleRate": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "channels": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "sampleRate",
+              "channels"
+            ]
+          },
+          "transcript": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "processing",
+                  "ready",
+                  "failed"
+                ]
+              },
+              "language": {
+                "description": "BCP-47 tag, e.g. 'en-US'.",
+                "type": "string"
+              },
+              "segments": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startMs": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "endMs": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "Spoken text (untrusted text)"
+                    },
+                    "speaker": {
+                      "type": "string"
+                    },
+                    "confidence": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "words": {
+                      "description": "The segment's words in order, when the transcription asked for word times (since 0.3.0).",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "startMs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "endMs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": "Spoken word (untrusted text)"
+                          },
+                          "confidence": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "startMs",
+                          "endMs",
+                          "text"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "startMs",
+                    "endMs",
+                    "text"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "description": "e.g. 'anthropic', 'stability', 'local-whisper'"
+              },
+              "model": {
+                "type": "string"
+              },
+              "modelVersion": {
+                "type": "string"
+              },
+              "jobId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "description": "Media job identifier (job service)."
+              },
+              "prompt": {
+                "type": "string",
+                "description": "Prompt used for generation (untrusted text)"
+              },
+              "inputAssetIds": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Stable media asset identifier (editor / asset service)."
+                }
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "costUsd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tempoBpm": {
+                "description": "Tempo of generated music, when the generator knows it (since 0.2.0).",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rightsNote": {
+                "description": "Licence/consent note from Person 3's rights policy.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "provider",
+              "model",
+              "createdAt"
+            ],
+            "description": "Where a generated or processed asset came from (ENG-024)."
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Tag (untrusted text)"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "mediaType",
+          "origin",
+          "duration"
+        ]
+      }
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "clipIds": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Stable timeline clip identifier (editor)."
+          }
+        },
+        "trackIds": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Stable track identifier (editor)."
+          }
+        },
+        "assetIds": {
+          "default": [],
+          "description": "Selected items in the media bin.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Stable media asset identifier (editor / asset service)."
+          }
+        },
+        "inOut": {
+          "default": null,
+          "description": "Marked in/out range on the timeline, if any.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "inFrame": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Integer frame count on the sequence timebase."
+                },
+                "outFrame": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Integer frame count on the sequence timebase."
+                }
+              },
+              "required": [
+                "inFrame",
+                "outFrame"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "playheadFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Integer frame count on the sequence timebase."
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tool names currently available and healthy (Work Division 5.5)."
+        }
+      },
+      "required": [
+        "tools"
+      ],
+      "description": "What Tantra may plan with right now. Tantra never plans a tool missing from this list."
+    },
+    "recentActions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Action/ledger entry identifier."
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "user",
+              "tantra"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "Human-readable summary, e.g. 'Trim Intro by 5s'."
+          },
+          "toolName": {
+            "type": "string"
+          },
+          "txId": {
+            "description": "Undo unit. A whole Tantra plan shares one txId.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failed",
+              "partial",
+              "queued",
+              "cancelled"
+            ]
+          },
+          "affectedClipIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable timeline clip identifier (editor)."
+            }
+          },
+          "createdAssetIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Stable media asset identifier (editor / asset service)."
+            }
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "label",
+          "status",
+          "at"
+        ],
+        "description": "Recent manual or Tantra operation, for follow-ups and undo coordination."
+      }
+    }
+  },
+  "required": [
+    "capturedAt",
+    "revision",
+    "project",
+    "sequence",
+    "assets",
+    "selection",
+    "playheadFrame",
+    "capabilities"
+  ]
+}

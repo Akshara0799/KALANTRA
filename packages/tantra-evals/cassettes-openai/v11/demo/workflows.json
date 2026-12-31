@@ -1,0 +1,615 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the selected clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Remove the first five seconds from the selected clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1266,
+     "outputTokens": 91,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000172
+    },
+    "latencyMs": 1560
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Remove the first five seconds from the selected clip, Opening shot.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.trim_clip",
+       "inputJson": "{\"clip\":\"C1\",\"trimStartSec\":5}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3758,
+     "outputTokens": 107,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 3401,
+     "costUsd": 0.000514
+    },
+    "latencyMs": 2205
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "image_generation"
+     ],
+     "references": [],
+     "summary": "Create an image of a futuristic city at night."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1436,
+     "outputTokens": 65,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000176
+    },
+    "latencyMs": 2354
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Create an image of a futuristic city at night in the media bin.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_image",
+       "inputJson": "{\"prompt\":\"A cinematic futuristic city at night, with towering sleek skyscrapers, glowing neon signs and windows, elevated transit lines, and rain-slick streets reflecting vivid blue, violet, and magenta lights. Atmospheric depth with a few flying vehicles in the distance, richly detailed, polished sci-fi concept art, no text or logos.\",\"aspectRatio\":\"16:9\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4353,
+     "outputTokens": 176,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 3839,
+     "costUsd": 0.000619
+    },
+    "latencyMs": 2073
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "music_generation"
+     ],
+     "references": [],
+     "summary": "Generate emotional background music for the video."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1599,
+     "outputTokens": 61,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00019
+    },
+    "latencyMs": 1263
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Generate emotional background music for the 32-second video and place it on the empty audio track.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_music",
+       "inputJson": "{\"prompt\":\"Emotional cinematic background music for a video, expressive piano with warm swelling strings and a gentle uplifting arc; supportive and unobtrusive beneath narration, instrumental only.\",\"durationSec\":32,\"mood\":\"emotional\",\"instrumentalOnly\":true}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"@s1.asset\",\"track\":\"T2\",\"startSec\":0,\"durationSec\":32}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4693,
+     "outputTokens": 265,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 4016,
+     "costUsd": 0.000702
+    },
+    "latencyMs": 2730
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "unsupported",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "it",
+       "kind": "clip",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      },
+      {
+       "text": "it",
+       "kind": "asset",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": [
+        "M7"
+       ]
+      }
+     ],
+     "summary": "Make the emotional background music slower."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1692,
+     "outputTokens": 169,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000254
+    },
+    "latencyMs": 2589
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Generate a slower version of the emotional background music and replace the current music on A1.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_music",
+       "inputJson": "{\"basedOnAsset\":\"M7\",\"tempoBpm\":65,\"durationSeconds\":32}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\":[\"C3\"]}",
+       "origin": "user"
+      },
+      {
+       "id": "s3",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"@s1.asset\",\"track\":\"T2\",\"startSec\":0}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2812,
+     "outputTokens": 1683,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 2042,
+     "costUsd": 0.001174
+    },
+    "latencyMs": 12467
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Generate a slower version of the emotional background music and replace the current music on A1.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_music",
+       "inputJson": "{\"prompt\":\"Emotional cinematic instrumental background music for this video, slower-paced and reflective.\",\"durationSec\":32,\"tempoBpm\":65,\"instrumentalOnly\":true,\"basedOnAsset\":\"M7\"}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\":[\"C3\"]}",
+       "origin": "user"
+      },
+      {
+       "id": "s3",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"@s1.asset\",\"track\":\"T2\",\"startSec\":0}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3053,
+     "outputTokens": 476,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00036
+    },
+    "latencyMs": 4217
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "this voice recording",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C4"
+       ]
+      },
+      {
+       "text": "this voice recording",
+       "kind": "asset",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "M5"
+       ]
+      }
+     ],
+     "summary": "Remove background noise from the voice recording."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1792,
+     "outputTokens": 144,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000251
+    },
+    "latencyMs": 2301
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Remove background noise from the voice recording.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"M5\",\"operations\":[\"noise_reduction\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2934,
+     "outputTokens": 376,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000298
+    },
+    "latencyMs": 3003
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "multi_step_workflow",
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "available clips",
+       "kind": "asset",
+       "form": "named",
+       "plural": true,
+       "candidates": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+       ]
+      },
+      {
+       "text": "suitable music",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M7",
+        "M8"
+       ]
+      }
+     ],
+     "summary": "Create a short promotional video from the available footage, with suitable music, captions, and a professional ending."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1781,
+     "outputTokens": 343,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00035
+    },
+    "latencyMs": 2531
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "multi_step_workflow",
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "available clips",
+       "kind": "clip",
+       "form": "all",
+       "plural": true,
+       "candidates": [
+        "C1",
+        "C2"
+       ]
+      },
+      {
+       "text": "slower music",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M8"
+       ]
+      }
+     ],
+     "summary": "Create a short promotional video using the available clips and slower music, with a professional ending and no captions."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1838,
+     "outputTokens": 381,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000374
+    },
+    "latencyMs": 4288
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Finish the promotional video with the available clips and slower music, without captions.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"C2\",\"edge\":\"out\",\"type\":\"fade_out\",\"durationSec\":1}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 5402,
+     "outputTokens": 730,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 4445,
+     "costUsd": 0.001016
+    },
+    "latencyMs": 11071
+   }
+  ]
+ }
+]

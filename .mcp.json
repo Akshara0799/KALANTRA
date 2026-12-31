@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kalantra": {
+      "command": "target/release/kalantra-cli",
+      "args": ["mcp", "--bridge", "127.0.0.1:9886"]
+    },
+    "kalantra-headless": {
+      "command": "target/release/kalantra-cli",
+      "args": ["mcp", "--demo"]
+    }
+  }
+}
