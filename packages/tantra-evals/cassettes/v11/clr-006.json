@@ -1,0 +1,88 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      },
+      {
+       "text": "the background music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Add a cross dissolve transition between the intro clip and the background music clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1155,
+     "outputTokens": 265,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000686
+    },
+    "latencyMs": 1362
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "clarify",
+     "goal": "Add a cross dissolve between the intro and the background music.",
+     "steps": [],
+     "question": "A cross dissolve transition can only be applied between two adjacent video clips on the same track. Did you mean to add a cross dissolve between the \"Intro\" (C1) and the \"Demo\" (C2), or would you like to perform a different action on the \"Background Music\" (C3)?",
+     "reason": "conflicting_instruction",
+     "candidates": [
+      "C1",
+      "C2",
+      "C3"
+     ],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3796,
+     "outputTokens": 730,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.002044
+    },
+    "latencyMs": 2428
+   }
+  ]
+ }
+]

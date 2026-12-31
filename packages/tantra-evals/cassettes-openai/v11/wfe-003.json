@@ -1,0 +1,112 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      },
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      },
+      {
+       "text": "the background music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Fade in the intro, fade out the demo, and lower the background music to 30% volume."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1266,
+     "outputTokens": 155,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000102
+    },
+    "latencyMs": 4006
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Fade in the intro, fade out the demo, and set the background music to 30% volume.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"C1\",\"edge\":\"in\",\"type\":\"fade_in\"}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"C2\",\"edge\":\"out\",\"type\":\"fade_out\"}",
+       "origin": "user"
+      },
+      {
+       "id": "s3",
+       "tool": "timeline.set_clip_volume",
+       "inputJson": "{\"clip\":\"C3\",\"volumePercent\":30}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3782,
+     "outputTokens": 194,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000085
+    },
+    "latencyMs": 8389
+   }
+  ]
+ }
+]

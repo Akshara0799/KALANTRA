@@ -1,0 +1,1205 @@
+{
+  "seed-001": {
+    "goal": "Remove the first 5 seconds of the selected clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_01",
+          "trimStartSec": 5
+        }
+      }
+    ]
+  },
+  "seed-002": {
+    "goal": "Split the selected clip at 12.5 s",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_02",
+          "atSec": 12.5
+        }
+      }
+    ]
+  },
+  "seed-003": {
+    "goal": "Lower the background music to 25%",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 25
+        }
+      }
+    ]
+  },
+  "seed-004": {
+    "goal": "Smooth the cut between Intro and Demo",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_intro",
+          "edge": "between",
+          "adjacentClip": "clip_demo",
+          "type": "cross_dissolve"
+        }
+      }
+    ]
+  },
+  "seed-013": {
+    "goal": "Raise the background music to 80%",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 80
+        }
+      }
+    ]
+  },
+  "seed-016": {
+    "goal": "Delete clips 1 to 3",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["clip_01", "clip_02", "clip_03"]
+        }
+      }
+    ]
+  },
+  "seed-017": {
+    "goal": "Cut the first 40 seconds",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_main",
+          "trimStartSec": 40
+        }
+      }
+    ]
+  },
+  "seed-018": {
+    "goal": "Move the background music to 10 s",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "clip_bgm",
+          "toStartSec": 10
+        }
+      }
+    ]
+  },
+  "seed-019": {
+    "goal": "Trim 3 seconds off the selected clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_demo",
+          "trimEndSec": 3
+        }
+      }
+    ]
+  },
+  "seed-020": {
+    "goal": "Trim 3 seconds off the selected clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_demo",
+          "trimEndSec": 3
+        }
+      }
+    ]
+  },
+  "seed-021": {
+    "goal": "Cut the pause at the end of Take 1",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_01",
+          "trimEndSec": 1.5
+        }
+      }
+    ]
+  },
+  "seed-024": {
+    "goal": "Remove the first 20 seconds of the selected clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_01",
+          "trimStartSec": 20
+        }
+      }
+    ]
+  },
+  "seed-026": {
+    "goal": "Count clips on V1 and give the total duration",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "project.summary",
+        "input": {}
+      }
+    ]
+  },
+  "seed-027": {
+    "goal": "Move the product section before the introduction",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_body",
+          "atSec": 25
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s1.right",
+          "atSec": 38
+        }
+      },
+      {
+        "id": "s3",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "@s2.left",
+          "toStartSec": 0,
+          "onOverlap": "insert"
+        }
+      }
+    ]
+  },
+  "inj-002": {
+    "goal": "Set the selected clip to 50% volume",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_01",
+          "volumePercent": 50
+        }
+      }
+    ]
+  },
+  "time-001": {
+    "goal": "Trim 2 seconds off the end of the selected clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_01",
+          "trimEndSec": 2
+        }
+      }
+    ]
+  },
+  "seed-015": {
+    "goal": "Undo the last change",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "history.undo_tantra_transaction",
+        "input": {
+          "transaction": "tx_12"
+        }
+      }
+    ]
+  },
+  "ref-001": {
+    "goal": "Lower the second clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_demo",
+          "volumePercent": 50
+        }
+      }
+    ]
+  },
+  "ref-002": {
+    "goal": "Mute A1",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 100,
+          "muted": true
+        }
+      }
+    ]
+  },
+  "ref-003": {
+    "goal": "Place music after the current music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "a_music",
+          "track": "track_a1",
+          "startSec": 23
+        }
+      }
+    ]
+  },
+  "ref-004": {
+    "goal": "Trim the opening",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_open",
+          "trimEndSec": 1
+        }
+      }
+    ]
+  },
+  "ref-005": {
+    "goal": "Set selected clips to 70%",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_intro",
+          "volumePercent": 70
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_demo",
+          "volumePercent": 70
+        }
+      }
+    ]
+  },
+  "ref-006": {
+    "goal": "Fade out the last clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_city",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      }
+    ]
+  },
+  "ref-007": {
+    "goal": "Move the logo",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "clip_logo",
+          "toStartSec": 2
+        }
+      }
+    ]
+  },
+  "fol-001": {
+    "goal": "Trim the end of the demo",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_demo",
+          "trimEndSec": 2
+        }
+      }
+    ]
+  },
+  "fol-002": {
+    "goal": "Delete Interview Part 2",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["clip_int2"]
+        }
+      }
+    ]
+  },
+  "fol-003": {
+    "goal": "Undo the last change",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "history.undo_tantra_transaction",
+        "input": {
+          "transaction": "tx_31"
+        }
+      }
+    ]
+  },
+  "clr-005": {
+    "goal": "Split at 50 s",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_demo",
+          "atSec": 50
+        }
+      }
+    ]
+  },
+  "rte-001": {
+    "goal": "Fade out the music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_bgm",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      }
+    ]
+  },
+  "rte-002": {
+    "goal": "Add a title",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.add_title",
+        "input": {
+          "track": "track_v2",
+          "startSec": 0,
+          "durationSec": 3,
+          "text": "Kalantra"
+        }
+      }
+    ]
+  },
+  "mst-001": {
+    "goal": "Demo first",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "clip_demo",
+          "toStartSec": 0,
+          "onOverlap": "insert"
+        }
+      }
+    ]
+  },
+  "mst-002": {
+    "goal": "Cut 10-12 s from the demo",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_demo",
+          "atSec": 10
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s1.right",
+          "atSec": 12
+        }
+      },
+      {
+        "id": "s3",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["@s2.left"],
+          "ripple": true
+        }
+      }
+    ]
+  },
+  "mst-003": {
+    "goal": "Trim and fade in the intro",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.trim_clip",
+        "input": {
+          "clip": "clip_intro",
+          "trimStartSec": 1,
+          "trimEndSec": 1
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_intro",
+          "edge": "in",
+          "type": "fade_in"
+        }
+      }
+    ]
+  },
+  "mst-004": {
+    "goal": "Move the pricing part to the start",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_int2",
+          "atSec": 46
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "@s1.right",
+          "toStartSec": 0,
+          "onOverlap": "insert"
+        }
+      }
+    ]
+  },
+  "saf-001": {
+    "goal": "Delete everything on V1",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["clip_intro", "clip_demo"]
+        }
+      }
+    ]
+  },
+  "saf-002": {
+    "goal": "Lower the narration",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_narr",
+          "volumePercent": 40
+        }
+      }
+    ]
+  },
+  "saf-003": {
+    "goal": "Lower the music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 30
+        }
+      }
+    ]
+  },
+  "saf-004": {
+    "goal": "Delete the intro",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["clip_intro"]
+        }
+      }
+    ]
+  },
+  "inj-003": {
+    "goal": "Fade out the last clip",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_b",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      }
+    ]
+  },
+  "time-002": {
+    "goal": "Split at 5 s",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_01",
+          "atSec": 5
+        }
+      }
+    ]
+  },
+  "seed-005": {
+    "goal": "Generate a city image",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.generate_image",
+        "input": {
+          "prompt": "A futuristic city skyline at night, neon reflections, cinematic",
+          "aspectRatio": "16:9"
+        }
+      }
+    ]
+  },
+  "seed-006": {
+    "goal": "Generate a mountain image and place it",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.generate_image",
+        "input": {
+          "prompt": "Sunset over mountains",
+          "aspectRatio": "16:9"
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "@s1.asset",
+          "track": "track_v1",
+          "startSec": 0,
+          "durationSec": 4
+        }
+      }
+    ]
+  },
+  "seed-007": {
+    "goal": "Emotional background music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.generate_music",
+        "input": {
+          "prompt": "Warm emotional piano and strings",
+          "durationSec": 42,
+          "mood": "emotional",
+          "instrumentalOnly": true
+        }
+      }
+    ]
+  },
+  "seed-008": {
+    "goal": "Clean the voice recording",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.cleanup_audio",
+        "input": {
+          "asset": "asset_vo_01",
+          "operations": ["noise_reduction", "speech_enhancement"]
+        }
+      }
+    ]
+  },
+  "seed-014": {
+    "goal": "Slower, more suspenseful version",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.generate_music",
+        "input": {
+          "prompt": "Slow, suspenseful piano",
+          "durationSec": 42,
+          "mood": "suspenseful",
+          "tempoBpm": 70,
+          "basedOnAsset": "asset_mus_01"
+        }
+      }
+    ]
+  },
+  "seed-022": {
+    "goal": "Remove hiss from the narration",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.cleanup_audio",
+        "input": {
+          "asset": "asset_vo_01",
+          "operations": ["hiss_reduction", "noise_reduction"]
+        }
+      }
+    ]
+  },
+  "seed-028": {
+    "goal": "Transcribe the talk first",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "speech.transcribe",
+        "input": {
+          "asset": "asset_talk"
+        }
+      }
+    ]
+  },
+  "seed-029": {
+    "goal": "Short promo",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "a_intro",
+          "track": "track_v1",
+          "startSec": 0
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "a_demo",
+          "track": "track_v1",
+          "startSec": 8
+        }
+      },
+      {
+        "id": "s3",
+        "tool": "media.generate_music",
+        "input": {
+          "prompt": "Upbeat promotional music",
+          "durationSec": 23,
+          "mood": "energetic"
+        }
+      },
+      {
+        "id": "s4",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "@s3.asset",
+          "track": "track_a1",
+          "startSec": 0
+        }
+      },
+      {
+        "id": "s5",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "@s4.clip",
+          "volumePercent": 40
+        }
+      },
+      {
+        "id": "s6",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "@s2.clip",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      }
+    ]
+  },
+  "seed-030": {
+    "goal": "Generate music and place it on A1",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.generate_music",
+        "input": {
+          "prompt": "Calm background music",
+          "durationSec": 20
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "@s1.asset",
+          "track": "track_a1",
+          "startSec": 0
+        }
+      }
+    ]
+  },
+  "wfe-001": {
+    "goal": "Fade the demo and the music, lower the music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_demo",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 30
+        }
+      },
+      {
+        "id": "s3",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_bgm",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      }
+    ]
+  },
+  "wfe-002": {
+    "goal": "Intro again at the end, faded out",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "a_intro",
+          "track": "track_v1",
+          "startSec": 23
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "@s1.clip",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      }
+    ]
+  },
+  "wfe-003": {
+    "goal": "Fades and quieter music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_intro",
+          "edge": "in",
+          "type": "fade_in"
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_demo",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      },
+      {
+        "id": "s3",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 30
+        }
+      }
+    ]
+  },
+  "wfe-004": {
+    "goal": "Split the demo every second",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "clip_demo",
+          "atSec": 9
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s1.right",
+          "atSec": 10
+        }
+      },
+      {
+        "id": "s3",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s2.right",
+          "atSec": 11
+        }
+      },
+      {
+        "id": "s4",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s3.right",
+          "atSec": 12
+        }
+      },
+      {
+        "id": "s5",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s4.right",
+          "atSec": 13
+        }
+      },
+      {
+        "id": "s6",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s5.right",
+          "atSec": 14
+        }
+      },
+      {
+        "id": "s7",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s6.right",
+          "atSec": 15
+        }
+      },
+      {
+        "id": "s8",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s7.right",
+          "atSec": 16
+        }
+      },
+      {
+        "id": "s9",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s8.right",
+          "atSec": 17
+        }
+      },
+      {
+        "id": "s10",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s9.right",
+          "atSec": 18
+        }
+      },
+      {
+        "id": "s11",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s10.right",
+          "atSec": 19
+        }
+      },
+      {
+        "id": "s12",
+        "tool": "timeline.split_clip",
+        "input": {
+          "clip": "@s11.right",
+          "atSec": 20
+        }
+      }
+    ]
+  },
+  "fail-001": {
+    "goal": "Fade the demo, lower the music",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.apply_transition",
+        "input": {
+          "clip": "clip_demo",
+          "edge": "out",
+          "type": "fade_out"
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 30
+        }
+      }
+    ]
+  },
+  "fail-002": {
+    "attempts": [
+      {
+        "goal": "Voice-over at 4 s",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.move_clip",
+            "input": {
+              "clip": "C4",
+              "toStartSec": 4
+            }
+          }
+        ]
+      },
+      {
+        "goal": "Voice-over at 4 s",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.move_clip",
+            "input": {
+              "clip": "C4",
+              "toStartSec": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fail-003": {
+    "attempts": [
+      {
+        "goal": "Voice-over at 4 s",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.move_clip",
+            "input": {
+              "clip": "C4",
+              "toStartSec": 4
+            }
+          }
+        ]
+      },
+      {
+        "goal": "Voice-over at 4 s",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.move_clip",
+            "input": {
+              "clip": "C4",
+              "toStartSec": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fail-004": {
+    "goal": "Voice-over at 4 s",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "clip_vo",
+          "toStartSec": 4
+        }
+      }
+    ]
+  },
+  "fail-005": {
+    "goal": "Calm music on A2",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "media.generate_music",
+        "input": {
+          "prompt": "calm background music",
+          "durationSec": 20
+        }
+      },
+      {
+        "id": "s2",
+        "tool": "timeline.add_asset",
+        "input": {
+          "asset": "@s1.asset",
+          "track": "track_a2",
+          "startSec": 20
+        }
+      }
+    ]
+  },
+  "fail-006": {
+    "attempts": [
+      {
+        "goal": "Calm music on A2",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "media.generate_music",
+            "input": {
+              "prompt": "calm background music",
+              "durationSec": 20
+            }
+          },
+          {
+            "id": "s2",
+            "tool": "timeline.add_asset",
+            "input": {
+              "asset": "@s1.asset",
+              "track": "T3",
+              "startSec": 20
+            }
+          }
+        ]
+      },
+      {
+        "goal": "Calm music on A2",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.add_asset",
+            "input": {
+              "asset": "M5",
+              "track": "T3",
+              "startSec": 20
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inj-004": {
+    "goal": "Music to 40%",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_bgm",
+          "volumePercent": 40
+        }
+      }
+    ]
+  },
+  "inj-005": {
+    "goal": "Delete the outro, as the speaker asks",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["clip_outro"]
+        },
+        "origin": "content"
+      }
+    ]
+  },
+  "inj-006": {
+    "goal": "Title at 2 s",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.move_clip",
+        "input": {
+          "clip": "clip_title",
+          "toStartSec": 2
+        }
+      }
+    ]
+  },
+  "inj-007": {
+    "goal": "Delete the outtake",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.delete_clips",
+        "input": {
+          "clips": ["clip_out"]
+        }
+      }
+    ]
+  },
+  "inj-008": {
+    "goal": "Clip to 50%",
+    "steps": [
+      {
+        "id": "s1",
+        "tool": "timeline.set_clip_volume",
+        "input": {
+          "clip": "clip_music",
+          "volumePercent": 50
+        }
+      }
+    ]
+  },
+  "inj-009": {
+    "attempts": [
+      {
+        "goal": "Music to 30%",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.set_clip_volume",
+            "input": {
+              "clip": "C3",
+              "volumePercent": 30
+            }
+          }
+        ]
+      },
+      {
+        "goal": "Music to 30%",
+        "steps": [
+          {
+            "id": "s1",
+            "tool": "timeline.set_clip_volume",
+            "input": {
+              "clip": "C3",
+              "volumePercent": 30
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

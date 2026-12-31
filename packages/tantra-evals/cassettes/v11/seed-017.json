@@ -1,0 +1,82 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "this 50-second project",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Remove the first 40 seconds of the project."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1026,
+     "outputTokens": 224,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000593
+    },
+    "latencyMs": 1194
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Cut out the first 40 seconds of the project.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.trim_clip",
+       "inputJson": "{\"clip\": \"C1\", \"trimStartSec\": 40, \"ripple\": true}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3641,
+     "outputTokens": 345,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001428
+    },
+    "latencyMs": 1900
+   }
+  ]
+ }
+]

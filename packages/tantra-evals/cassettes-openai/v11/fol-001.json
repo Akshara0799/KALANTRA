@@ -1,0 +1,82 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "its",
+       "kind": "clip",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Trim 2 seconds from the end of the Demo clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1312,
+     "outputTokens": 87,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000087
+    },
+    "latencyMs": 4112
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Trim 2 seconds off the end of Demo.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.trim_clip",
+       "inputJson": "{\"clip\":\"C2\",\"trimEndSec\":2}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3801,
+     "outputTokens": 163,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000078
+    },
+    "latencyMs": 9317
+   }
+  ]
+ }
+]

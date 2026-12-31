@@ -1,0 +1,75 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the selected clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Split the selected clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1159,
+     "outputTokens": 86,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000079
+    },
+    "latencyMs": 3648
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "clarify",
+     "goal": "Split the selected clip.",
+     "steps": [],
+     "question": "At what timeline time (between 0 and 10 seconds) should I split the selected clip?",
+     "reason": "missing_parameter",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3651,
+     "outputTokens": 137,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000064
+    },
+    "latencyMs": 6599
+   }
+  ]
+ }
+]

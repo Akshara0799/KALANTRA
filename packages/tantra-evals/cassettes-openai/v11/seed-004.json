@@ -1,0 +1,91 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      },
+      {
+       "text": "demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Make the transition between the Intro and Demo clips smoother."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1257,
+     "outputTokens": 128,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000095
+    },
+    "latencyMs": 5192
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Add a smoother transition between the intro and demo.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"C1\",\"edge\":\"between\",\"adjacentClip\":\"C2\",\"type\":\"cross_dissolve\",\"durationSec\":1}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3759,
+     "outputTokens": 122,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000065
+    },
+    "latencyMs": 6954
+   }
+  ]
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "this clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Split clip C2 at 12.5 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1051,
+     "outputTokens": 223,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000597
+    },
+    "latencyMs": 1594
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Split C2 at 12.5 seconds.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\": \"C2\", \"atSec\": 12.5}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3679,
+     "outputTokens": 202,
+     "cacheReadTokens": 1748,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000829
+    },
+    "latencyMs": 988
+   }
+  ]
+ }
+]

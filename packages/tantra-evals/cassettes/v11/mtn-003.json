@@ -1,0 +1,162 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Trim the last 2 seconds off the Demo clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1155,
+     "outputTokens": 212,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000607
+    },
+    "latencyMs": 1169
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Trim 2 seconds off the end of the demo.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.trim_clip",
+       "inputJson": "{\"clip\": \"C2\", \"trimEndSec\": 2}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3783,
+     "outputTokens": 86,
+     "cacheReadTokens": 1755,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00068
+    },
+    "latencyMs": 861
+   }
+  ]
+ },
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Confirming the trim of the demo clip by 2 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1269,
+     "outputTokens": 173,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000577
+    },
+    "latencyMs": 1275
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Trim 2 seconds off the end of the demo (C2).",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.trim_clip",
+       "inputJson": "{\"clip\": \"C2\", \"trimEndSec\": 2, \"ripple\": true}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3895,
+     "outputTokens": 261,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001365
+    },
+    "latencyMs": 1412
+   }
+  ]
+ }
+]

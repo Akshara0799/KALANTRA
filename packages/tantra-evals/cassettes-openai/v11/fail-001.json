@@ -1,0 +1,97 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      },
+      {
+       "text": "the background music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Fade the Demo clip out at the end and lower the Background Music clip to 30% volume."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1263,
+     "outputTokens": 147,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.0001
+    },
+    "latencyMs": 5370
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Fade out the Demo clip at its end and set Background Music to 30% volume.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"C2\",\"edge\":\"out\",\"type\":\"fade_out\"}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.set_clip_volume",
+       "inputJson": "{\"clip\":\"C3\",\"volumePercent\":30}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3767,
+     "outputTokens": 153,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000074
+    },
+    "latencyMs": 7796
+   }
+  ]
+ }
+]

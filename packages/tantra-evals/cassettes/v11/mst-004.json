@@ -1,0 +1,90 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "speech_lookup",
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the part where I talk about pricing",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2",
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Find the section of the interview discussing pricing and move it to the beginning of the timeline."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1275,
+     "outputTokens": 235,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000671
+    },
+    "latencyMs": 1302
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Move the pricing part from the interview to the start of the timeline.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.split_clip",
+       "inputJson": "{\"clip\":\"C3\",\"atSec\":46}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.move_clip",
+       "inputJson": "{\"clip\":\"@s1.right\",\"toStartSec\":0,\"onOverlap\":\"insert\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4206,
+     "outputTokens": 701,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.002103
+    },
+    "latencyMs": 2197
+   }
+  ]
+ }
+]

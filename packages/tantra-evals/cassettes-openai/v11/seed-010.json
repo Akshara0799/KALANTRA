@@ -1,0 +1,44 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "this clip",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C1",
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Split the selected clip in half."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1163,
+     "outputTokens": 63,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000074
+    },
+    "latencyMs": 3347
+   }
+  ]
+ }
+]

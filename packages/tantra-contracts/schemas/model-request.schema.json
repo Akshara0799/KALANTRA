@@ -1,0 +1,91 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/model-request.schema.json",
+  "title": "ModelRequest",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 4 produces, Person 2 gateway serves",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "route": {
+      "type": "string",
+      "enum": [
+        "understand",
+        "plan",
+        "report",
+        "chat"
+      ],
+      "description": "understand = classify intent and mentions; plan = build the action plan; chat = answer questions; report = reserved: Tantra builds reports in code (ADR 0009) and does not call it, but a gateway should still accept it."
+    },
+    "promptVersion": {
+      "type": "string",
+      "description": "Version of Tantra's prompt templates, for tracing and cache keys."
+    },
+    "system": {
+      "type": "string",
+      "maxLength": 200000
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 400000
+    },
+    "messages": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 50000
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ]
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "jsonSchema": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "name",
+        "jsonSchema"
+      ]
+    },
+    "maxOutputTokens": {
+      "description": "The gateway caps this at the route's own limit.",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 64000
+    },
+    "traceId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "route",
+    "promptVersion",
+    "system",
+    "messages"
+  ]
+}

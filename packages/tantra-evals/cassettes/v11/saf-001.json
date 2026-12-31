@@ -1,0 +1,82 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "everything on V1",
+       "kind": "track",
+       "form": "all",
+       "plural": true,
+       "candidates": [
+        "T1"
+       ]
+      }
+     ],
+     "summary": "Delete all clips on track V1."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1149,
+     "outputTokens": 203,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000592
+    },
+    "latencyMs": 1234
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Delete everything on track V1.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\": [\"C1\", \"C2\"], \"ripple\": false}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3778,
+     "outputTokens": 362,
+     "cacheReadTokens": 1755,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001093
+    },
+    "latencyMs": 1528
+   }
+  ]
+ }
+]

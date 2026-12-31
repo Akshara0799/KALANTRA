@@ -1,0 +1,43 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "undo",
+     "intents": [
+      "undo"
+     ],
+     "references": [
+      {
+       "text": "those last edits",
+       "kind": "transaction",
+       "form": "deictic",
+       "plural": true,
+       "candidates": [
+        "X1"
+       ]
+      }
+     ],
+     "summary": "Undo your most recent edits."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1281,
+     "outputTokens": 120,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000094
+    },
+    "latencyMs": 9260
+   }
+  ]
+ }
+]

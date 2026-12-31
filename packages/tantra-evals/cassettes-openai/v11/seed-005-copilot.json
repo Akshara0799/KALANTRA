@@ -1,0 +1,72 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "image_generation"
+     ],
+     "references": [],
+     "summary": "Create an image of a futuristic city at night."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1257,
+     "outputTokens": 62,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000078
+    },
+    "latencyMs": 6403
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Create a futuristic city-at-night image in the media bin.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_image",
+       "inputJson": "{\"prompt\":\"A cinematic futuristic city at night, viewed from a wide street-level perspective. Towering glass-and-steel skyscrapers glow with vivid neon lights, elevated transit lines weave between buildings, and rain-slick streets reflect the colorful signs. Include subtle atmospheric haze and distant flying vehicles, with rich detail and a polished science-fiction concept-art look.\",\"aspectRatio\":\"16:9\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4174,
+     "outputTokens": 183,
+     "cacheReadTokens": 3839,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000082
+    },
+    "latencyMs": 8260
+   }
+  ]
+ }
+]

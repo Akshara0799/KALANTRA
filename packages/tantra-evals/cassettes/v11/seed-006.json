@@ -1,0 +1,89 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "image_generation",
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "track V1",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T1"
+       ]
+      }
+     ],
+     "summary": "Generate a sunset mountain image and place it on track V1 for 4 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1004,
+     "outputTokens": 221,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000583
+    },
+    "latencyMs": 1622
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Generate a sunset mountain image and add it to the timeline.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.generate_image",
+       "inputJson": "{\"prompt\":\"A beautiful sunset over mountain peaks, cinematic photography, high resolution\"}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"@s1.asset\",\"track\":\"T1\",\"startSec\":0,\"durationSec\":4}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4291,
+     "outputTokens": 189,
+     "cacheReadTokens": 1785,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000955
+    },
+    "latencyMs": 1278
+   }
+  ]
+ }
+]

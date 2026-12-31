@@ -1,0 +1,120 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/tool-manifest.schema.json",
+  "title": "ToolManifest",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "capability discovery, docs",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z_]+)+$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "enum": [
+        "editor",
+        "media",
+        "tantra"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "project.read",
+        "timeline.read",
+        "timeline.edit",
+        "audio.edit",
+        "history",
+        "media.generate",
+        "media.process",
+        "speech",
+        "editor.command",
+        "ui.navigate",
+        "studio"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "description": "One line, shown to the planner."
+    },
+    "whenToUse": {
+      "type": "string"
+    },
+    "whenNotToUse": {
+      "description": "Routing guardrails, e.g. 'not for audio cleanup: use media.cleanup_audio'.",
+      "type": "string"
+    },
+    "actionClass": {
+      "type": "string",
+      "enum": [
+        "read",
+        "reversible_edit",
+        "destructive_edit",
+        "paid_generation",
+        "paid_processing",
+        "local_processing",
+        "file_write",
+        "export",
+        "navigate",
+        "share",
+        "account"
+      ],
+      "description": "Risk class of a tool. Drives permission decisions. paid_generation creates new media for money; paid_processing works on existing media for money (clean-up, transcription); local_processing costs nothing. navigate changes only what the editor shows (pages, tabs, playback), never the project; share gives other people access (review links, invites, roles); account changes the project's or organisation's governance (AI policy, budget, cap)."
+    },
+    "execution": {
+      "type": "string",
+      "enum": [
+        "read",
+        "editor",
+        "media_job",
+        "undo",
+        "studio"
+      ]
+    },
+    "inputJsonSchema": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "request",
+          "input"
+        ]
+      }
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "owner",
+    "category",
+    "summary",
+    "whenToUse",
+    "actionClass",
+    "execution",
+    "inputJsonSchema",
+    "examples"
+  ]
+}

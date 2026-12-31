@@ -1,0 +1,32 @@
+{
+  "name": "kalantra-backend-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kalantra Studio backend API in TypeScript (Hono 5 + Zod 4 + Node 22 SQLite + @kalantra/tantra-* contracts)",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/openai": "^4.0.136",
+    "@hono/node-server": "^2.1.11",
+    "@kalantra/tantra-contracts": "workspace:*",
+    "@kalantra/tantra-core": "workspace:*",
+    "@kalantra/tantra-gateway": "workspace:*",
+    "@kalantra/tantra-media-engine": "workspace:*",
+    "ai": "^7.1.5",
+    "hono": "^5.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

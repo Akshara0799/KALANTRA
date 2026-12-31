@@ -1,0 +1,13 @@
+Kalantra app icon (kalantra.svg and every file derived from it in this directory:
+kalantra-small.svg, kalantra-1024.png, kalantra-macos-512.png, kalantra.icns, kalantra.ico,
+hicolor/, and apps/kalantra-web/web/favicon.png).
+
+Original artwork made for this project by the Kalantra owner (Brandon Thomas) in ArtCraft, then
+vectorised. No third-party material. Licensed like the rest of Kalantra, under either of
+
+  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (https://opensource.org/licenses/MIT)
+
+at your option.
+
+Regenerate the derived files with packaging/icons.sh.

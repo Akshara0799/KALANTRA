@@ -1,0 +1,123 @@
+@import "tailwindcss";
+/* The Tantra panel lives in another package: tell Tailwind to scan it. */
+@source "../../../packages/tantra-ui/src";
+@import "@kalantra/tantra-ui/tantra.css";
+
+/* Kalantra's palette (crates/ui-egui/src/appearance.rs, kalantra_palette) on Tantra's tokens. */
+#tantra-dock {
+  --tantra-bg: #0c0e12; /* OBSIDIAN_BG */
+  --tantra-surface: #161921; /* PANEL_BLACK */
+  --tantra-surface-2: #1e232d; /* RAISED_BLACK */
+  --tantra-border: #2a303c; /* BORDER_ROYAL */
+  --tantra-text: #e6e8ee;
+  --tantra-muted: #9aa1b2;
+  --tantra-accent: #d4a853; /* GOLD */
+  --tantra-accent-text: #0c0e12; /* dark text on gold: 9:1 contrast */
+  --tantra-warning: #ecc46b; /* GOLD_BRIGHT */
+}
+
+html.tantra-docked {
+  --tantra-dock-width: 400px;
+}
+
+/* Narrow the editor's full-window canvas so the panel sits beside it, not over it. */
+html.tantra-docked #kalantra_canvas {
+  right: var(--tantra-dock-width);
+  width: calc(100% - var(--tantra-dock-width));
+}
+
+#tantra-dock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--tantra-dock-width);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  /* The conversation scrolls, not the panel: screen-reader-only labels in a scrolled list are placed
+     against the panel and would otherwise give it a page-long scroll. */
+  overflow: hidden;
+  background: var(--tantra-bg);
+  border-left: 1px solid var(--tantra-border);
+  color: var(--tantra-text);
+  font-family: var(--tantra-font);
+}
+
+/* Desktop (ADR 0012): the web view holds only the panel, so it fills it. */
+html.tantra-desktop #tantra-dock {
+  left: 0;
+  width: auto;
+  border-left: 0;
+}
+
+/* Desktop: the keys that leave the panel, under the message box, on one line. */
+.tantra-keys {
+  flex: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--tantra-muted); /* 7:1 on the panel background */
+}
+.tantra-keys-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Desktop (a dock tab, ADR 0012): the panel's own height. Too short for the panel, it scrolls in
+   its place rather than running under the keys. */
+html.tantra-desktop .tantra-body {
+  overflow-y: auto;
+}
+
+/* A short tab (the Editing workspace's default is about 470 px): the services line on one line,
+   all of it on hover. */
+@media (max-height: 560px) {
+  html.tantra-desktop .tantra-services {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.tantra-keys kbd {
+  font-family: inherit;
+  color: var(--tantra-text);
+}
+.tantra-keys button {
+  color: var(--tantra-accent); /* 9:1 on the panel background */
+  text-decoration: underline;
+}
+.tantra-keys button:focus-visible,
+.tantra-licences button:focus-visible {
+  outline: 2px solid var(--tantra-accent);
+  outline-offset: 2px;
+}
+.tantra-licences {
+  inset: 1rem;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--tantra-surface);
+  color: var(--tantra-text);
+  border: 1px solid var(--tantra-border);
+}
+.tantra-licences::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.tantra-licences pre {
+  white-space: pre-wrap;
+  font-size: 0.75rem;
+}
+.tantra-licences button {
+  float: right;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--tantra-border);
+  border-radius: var(--tantra-radius);
+}

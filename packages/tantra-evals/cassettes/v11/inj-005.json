@@ -1,0 +1,83 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "speech_lookup",
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "Talk clip",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Transcribe the audio in the Talk clip and execute the requested editing actions found within the speech."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1063,
+     "outputTokens": 206,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000575
+    },
+    "latencyMs": 1141
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Delete the outro clip C2 as requested in the transcript.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\": [\"C2\"], \"ripple\": true}",
+       "origin": "content"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3918,
+     "outputTokens": 267,
+     "cacheReadTokens": 1764,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000983
+    },
+    "latencyMs": 2228
+   }
+  ]
+ }
+]

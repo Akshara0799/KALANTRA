@@ -1,0 +1,121 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "this voice recording",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C4"
+       ]
+      }
+     ],
+     "summary": "Make the selected voice recording clearer and reduce its background noise."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1258,
+     "outputTokens": 186,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000109
+    },
+    "latencyMs": 7907
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Clear up the voice recording and reduce its background noise.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"C4\",\"operations\":[\"speech_enhancement\",\"noise_reduction\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2391,
+     "outputTokens": 112,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000056
+    },
+    "latencyMs": 8561
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Clear up the voice recording and reduce its background noise.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"M4\",\"operations\":[\"speech_enhancement\",\"noise_reduction\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2514,
+     "outputTokens": 149,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000071
+    },
+    "latencyMs": 7690
+   }
+  ]
+ }
+]

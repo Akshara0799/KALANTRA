@@ -1,0 +1,84 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "music_generation",
+      "timeline_edit",
+      "multi_step_workflow"
+     ],
+     "references": [
+      {
+       "text": "A2",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T3"
+       ]
+      },
+      {
+       "text": "it",
+       "kind": "asset",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": []
+      }
+     ],
+     "summary": "Generate calm background music and place it on track A2 starting at 20 seconds."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1262,
+     "outputTokens": 193,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000111
+    },
+    "latencyMs": 6448
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "clarify",
+     "goal": "Generate calm background music and place it on A2 at 20 seconds.",
+     "steps": [],
+     "question": "How long should the music be? It must be at least 5 seconds, so starting at 20 seconds it would extend the 23-second sequence.",
+     "reason": "missing_parameter",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4810,
+     "outputTokens": 281,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 4445,
+     "costUsd": 0.000366
+    },
+    "latencyMs": 9952
+   }
+  ]
+ }
+]

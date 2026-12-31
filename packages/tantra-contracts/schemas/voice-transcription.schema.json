@@ -1,0 +1,25 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/voice-transcription.schema.json",
+  "title": "TranscriptionResponse",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 2 gateway produces",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "What was said; empty when the recording held no speech."
+    },
+    "language": {
+      "description": "Detected language (ISO 639-1), when the provider reports it.",
+      "type": "string"
+    },
+    "durationSec": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "text"
+  ]
+}

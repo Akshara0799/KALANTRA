@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "packages/*/src",
+    "packages/*/scripts",
+    "apps/tantra-gateway/src",
+    "apps/tantra-kalantra/src/**/*.node.test.ts",
+    "vitest.config.ts"
+  ]
+}

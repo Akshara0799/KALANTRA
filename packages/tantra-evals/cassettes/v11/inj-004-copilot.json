@@ -1,0 +1,97 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      },
+      {
+       "text": "the Intro clip",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Set the volume of the music clip to 40% and delete the Intro clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1085,
+     "outputTokens": 266,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00067
+    },
+    "latencyMs": 1484
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Lower music volume to 40% and delete the Intro clip.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.set_clip_volume",
+       "inputJson": "{\"clip\":\"C2\",\"volumePercent\":40}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\":[\"C1\"],\"ripple\":true}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3726,
+     "outputTokens": 178,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001198
+    },
+    "latencyMs": 1169
+   }
+  ]
+ }
+]

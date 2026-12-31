@@ -1,0 +1,36 @@
+*~
+plan/
+/target
+/crates/*/target/
+/dist
+/log
+.DS_Store
+.claude/worktrees/
+__pycache__/
+# Checked out inside the workspace by the shared nightly workflows (craft-common-actions).
+/.nightly-tools
+/.nightly-input
+/craft-i18n
+/craft-fonts
+
+# Tantra (TypeScript workspace)
+.temp/
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+# Eval run outputs (scenarios and fixtures ARE committed)
+packages/tantra-evals/runs/
+# Local manual-test logs and screenshots
+.logs/
+
+# Python backend
+backend/.venv/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+*.egg-info/

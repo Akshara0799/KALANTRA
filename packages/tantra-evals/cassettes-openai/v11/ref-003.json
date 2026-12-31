@@ -1,0 +1,100 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "stock-music.wav",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M3"
+       ]
+      },
+      {
+       "text": "A1",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T2"
+       ]
+      },
+      {
+       "text": "the current music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Add stock-music.wav to track A1 immediately after the current music ends."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1262,
+     "outputTokens": 118,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000093
+    },
+    "latencyMs": 4453
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Add stock-music.wav to A1 immediately after the current music ends.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"M3\",\"track\":\"T2\",\"startSec\":23}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3778,
+     "outputTokens": 185,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000082
+    },
+    "latencyMs": 20788
+   }
+  ]
+ }
+]

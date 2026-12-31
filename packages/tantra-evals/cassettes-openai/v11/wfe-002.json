@@ -1,0 +1,107 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro video",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1",
+        "M1"
+       ]
+      },
+      {
+       "text": "V1",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T1"
+       ]
+      },
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Add the intro video again after the demo on V1, then fade it out."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1269,
+     "outputTokens": 279,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000133
+    },
+    "latencyMs": 7763
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Add the intro video after the demo on V1 and fade it out.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"M1\",\"track\":\"T1\",\"startSec\":23,\"durationSec\":8,\"sourceInSec\":0}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"@s1.clip\",\"edge\":\"out\",\"type\":\"fade_out\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3782,
+     "outputTokens": 610,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000189
+    },
+    "latencyMs": 20586
+   }
+  ]
+ }
+]

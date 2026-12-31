@@ -1,0 +1,32 @@
+{
+  "name": "@kalantra/tantra-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned contracts shared by Tantra (Person 4), the editor (Person 1), the backend (Person 2) and media tools (Person 3).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx"
+  ],
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "schemas": "tsx scripts/export-json-schema.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

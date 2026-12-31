@@ -1,0 +1,72 @@
+{
+  "title": "Tantra alpha demo: workflows A to E on a fresh project",
+  "fixture": "launch-promo",
+  "mode": "copilot",
+  "notes": "Copilot mode: every change is shown as a plan and approved before it runs. See docs/tantra/DEMO.md for the spoken script.",
+  "turns": [
+    {
+      "workflow": "A",
+      "say": "Remove the first five seconds from the selected clip.",
+      "select": ["clip_opening"],
+      "expect": ["execute"],
+      "check": {
+        "clipDurationSec": {
+          "clip": "clip_opening",
+          "sec": 15
+        }
+      }
+    },
+    {
+      "workflow": "B",
+      "say": "Create an image showing a futuristic city at night.",
+      "expect": ["execute"],
+      "check": {
+        "newAssetType": "image"
+      }
+    },
+    {
+      "workflow": "C",
+      "say": "Generate emotional background music for this video.",
+      "expect": ["execute"],
+      "check": {
+        "newAssetType": "audio"
+      }
+    },
+    {
+      "workflow": "C",
+      "say": "Make it slower.",
+      "answer": "I mean the new music: generate a slower version of it.",
+      "expect": ["execute"],
+      "check": {
+        "newAssetType": "audio"
+      }
+    },
+    {
+      "workflow": "D",
+      "say": "Remove the background noise from this voice recording.",
+      "select": ["clip_vo"],
+      "expect": ["execute"],
+      "check": {
+        "newAssetType": "audio"
+      }
+    },
+    {
+      "workflow": "E",
+      "say": "Create a short promotional video using the available clips, suitable music, captions and a professional ending.",
+      "select": [],
+      "expect": ["execute", "partial"],
+      "check": {
+        "timelineChanged": true
+      },
+      "answer": "Use the slower music, and go ahead without captions."
+    },
+    {
+      "workflow": "E",
+      "say": "Undo that.",
+      "expect": ["execute"],
+      "check": {
+        "timelineRestored": true
+      }
+    }
+  ]
+}

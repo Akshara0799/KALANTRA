@@ -1,0 +1,121 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "this voice recording",
+       "kind": "clip",
+       "form": "deictic",
+       "plural": false,
+       "candidates": [
+        "C4"
+       ]
+      }
+     ],
+     "summary": "Clean up the audio and remove background noise from the voice-over clip."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1155,
+     "outputTokens": 198,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000586
+    },
+    "latencyMs": 1559
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Clean up the voice-over audio C4 to improve clarity and remove background noise.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\": \"C4\", \"operations\": [\"speech_enhancement\", \"noise_reduction\"], \"strength\": \"medium\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2325,
+     "outputTokens": 457,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001267
+    },
+    "latencyMs": 2689
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Clean up the audio asset M4 associated with voice-over C4 to improve clarity and remove background noise.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\": \"M4\", \"operations\": [\"speech_enhancement\", \"noise_reduction\"], \"strength\": \"medium\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2461,
+     "outputTokens": 439,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001274
+    },
+    "latencyMs": 1885
+   }
+  ]
+ }
+]

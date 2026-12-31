@@ -1,0 +1,37 @@
+{
+  "name": "@kalantra/tantra-media-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Person 3 standalone dev/test workbench UI combining Person 4's TantraPanel with live MediaEngine testing.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "ui": "vite",
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@kalantra/tantra-conformance": "workspace:*",
+    "@kalantra/tantra-contracts": "workspace:*",
+    "@kalantra/tantra-core": "workspace:*",
+    "@kalantra/tantra-editor-sim": "workspace:*",
+    "@kalantra/tantra-evals": "workspace:*",
+    "@kalantra/tantra-media-client": "workspace:*",
+    "@kalantra/tantra-media-engine": "workspace:*",
+    "@kalantra/tantra-model-client": "workspace:*",
+    "@kalantra/tantra-tools": "workspace:*",
+    "@kalantra/tantra-ui": "workspace:*",
+    "@kalantra/tantra-voice": "workspace:*",
+    "hono": "^5.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  }
+}

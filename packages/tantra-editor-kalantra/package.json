@@ -1,0 +1,35 @@
+{
+  "name": "@kalantra/tantra-editor-kalantra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EditorPort adapter over the Kalantra editor's command API (window.kalantra in the web app), plus a fake engine that speaks the same JSON for tests.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx"
+  ],
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "dependencies": {
+    "@kalantra/tantra-contracts": "workspace:*",
+    "@kalantra/tantra-core": "workspace:*",
+    "@kalantra/tantra-editor-sim": "workspace:*"
+  },
+  "devDependencies": {
+    "@kalantra/tantra-conformance": "workspace:*",
+    "@kalantra/tantra-evals": "workspace:*"
+  }
+}
