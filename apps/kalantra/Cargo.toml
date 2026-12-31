@@ -65,7 +65,7 @@ base64 = "0.23"
 # certificate verification), and the session in the OS credential store (Windows Credential
 # Manager, macOS Keychain).
 ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier", "json"] }
-rustls-rustcrypto = "0.0.2-alpha"
+rustls-rustcrypto = "0.1.0-pre.0"
 keyring = { version = "3", default-features = false, features = ["windows-native", "apple-native"] }
 
 [target.'cfg(windows)'.dependencies]
