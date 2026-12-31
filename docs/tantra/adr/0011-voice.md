@@ -25,7 +25,9 @@ Voice changes only how the user talks to Tantra. Every spoken request goes throu
 4. **UI (phase 4).** A mic button, live caption and level meter in the Composer, voice settings, and a `useVoice()` hook in `tantra-ui`; enabled in the playground.
 5. **Kalantra's panel (24 Dec).** The same voice controller in `apps/tantra-kalantra` (web app and desktop web view): the mic button, gateway transcription when the gateway has it, else the browser's; replies to spoken requests read aloud (ElevenLabs when its key is set, else the browser voice). The header says which engines are in use. Tested on the Windows desktop with Chromium's fake microphone (`KALANTRA_TANTRA_BROWSER_ARGS`, `scripts/voice-live.ts`): "How long is the current timeline?" was transcribed by OpenAI, answered ("The current timeline is 32 seconds long.") and read aloud. The fake microphone reads as silence through voice processing, so that test asks for the raw stream; a real microphone, and the web view's microphone permission prompt, are checked by hand.
 
-Not brought over: the branch's model brain, prompt and offline brain, `ProjectStore` and its tool registry, its demo project (the same "Launch promo" project exists as a fixture), its client, app shell and npm lockfile. Redo is not supported (the session has undo only).
+Not brought over: the branch's model brain, prompt and offline brain, `ProjectStore` and its tool registry, its demo project (the same "Launch promo" project exists as a fixture), its client, app shell and npm lockfile.
+
+6. **Redo (31 Dec).** "Redo that", typed or spoken, brings back the change Tantra undid last (`EditorPort.redo`, optional). It makes no model call and asks for no new approval, because it is the same change the user approved before; Assistant mode refuses it, and so does any edit made since the undo. What an undo took back on Kalantra Studio stays taken back.
 
 ## Consequences
 

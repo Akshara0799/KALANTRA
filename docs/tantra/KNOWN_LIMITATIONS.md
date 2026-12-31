@@ -48,7 +48,7 @@ From `docs/audit/Tantra-Audit.md`, checked against the code. Fixed on 17 Dec: SA
 | ElevenLabs not called live yet (no key)                                          | Speech quality and latency unmeasured; the browser voice is used meanwhile | Needs `ELEVENLABS_API_KEY`    |
 | Transcription and speech prices are not in the gateway's price table             | Voice cost is logged as audio seconds and characters, not dollars          | ADR 0011                      |
 | Only replies to spoken requests are read aloud                                   | A typed request gets no spoken reply, by design (fewer billed characters)  | ADR 0011                      |
-| No redo                                                                          | "Redo" from the VOICE branch is not supported; undo works by voice         | ADR 0011                      |
+| Redo covers one step                                                             | "Redo" brings back only the change undone last, in the same session        | ADR 0011                      |
 
 ## By design in the alpha
 

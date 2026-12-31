@@ -513,8 +513,8 @@ describe("answers from read tools", () => {
 });
 
 describe("undo", () => {
-  it('"undo that" reverts Tantra\'s last change without calling the model', async () => {
-    const model = ScriptedModel.fromQueues({
+  const trimDemo = () =>
+    ScriptedModel.fromQueues({
       understand: [
         understanding({
           references: [{ text: "the demo", kind: "clip", form: "named", plural: false, candidates: ["C2"] }],
@@ -522,13 +522,55 @@ describe("undo", () => {
       ],
       plan: [plan("Trim Demo", [{ tool: "timeline.trim_clip", input: { clip: "C2", trimEndSec: 3 } }])],
     });
-    const { sim, session } = setup(model);
+
+  it('"undo that" reverts Tantra\'s last change without calling the model', async () => {
+    const { sim, session } = setup(trimDemo());
     const original = structuralFingerprint(await sim.getSnapshot());
     await session.send("Trim 3 seconds off the demo.");
     const undone = await session.send("undo that");
     expect(undone).toMatchObject({ outcome: "execute", modelCalls: 0 });
     expect(undone.reply).toContain("Undone:");
     expect(structuralFingerprint(await sim.getSnapshot())).toBe(original);
+  });
+
+  it('"redo that" brings the undone change back, and it can be undone again', async () => {
+    const { sim, session } = setup(trimDemo());
+    const original = structuralFingerprint(await sim.getSnapshot());
+    expect((await session.send("redo that")).outcome).toBe("refuse");
+    await session.send("Trim 3 seconds off the demo.");
+    const trimmed = structuralFingerprint(await sim.getSnapshot());
+    await session.send("undo that");
+
+    const redone = await session.send("Redo that.");
+    expect(redone).toMatchObject({ outcome: "execute", modelCalls: 0 });
+    expect(redone.spoken).toBe("Redone: Trim Demo.");
+    expect(structuralFingerprint(await sim.getSnapshot())).toBe(trimmed);
+    expect(await session.changeHistory()).toMatchObject([{ status: "applied", canUndo: true }]);
+
+    await session.send("undo that");
+    expect(structuralFingerprint(await sim.getSnapshot())).toBe(original);
+    expect(await session.changeHistory()).toMatchObject([{ status: "undone" }]);
+  });
+
+  it("does not redo over a later edit, or in Assistant mode", async () => {
+    const { sim, session } = setup(trimDemo());
+    await session.send("Trim 3 seconds off the demo.");
+    await session.send("undo that");
+    session.setMode("assistant");
+    expect((await session.send("redo")).outcome).toBe("refuse");
+    session.setMode("autopilot");
+    await sim.applyUserCommand({
+      type: "clip.trim",
+      clipId: "clip_intro" as never,
+      trimStartFrames: 0,
+      trimEndFrames: 5,
+      ripple: false,
+    });
+    const edited = structuralFingerprint(await sim.getSnapshot());
+    const turn = await session.send("redo");
+    expect(turn.outcome).toBe("refuse");
+    expect(turn.reply).toContain("Nothing was changed");
+    expect(structuralFingerprint(await sim.getSnapshot())).toBe(edited);
   });
 });
 

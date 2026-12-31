@@ -164,7 +164,7 @@ The `VOICE` branch (Akshara) is brought in as a voice layer over `TantraSession`
 | 4     | `tantra-ui`: `useVoice()`, mic button with level ring, live caption and notices, voice settings menu (speak replies, hands-free, interrupt by voice, voice, speed, pause), space bar and Escape; playground picks engines from `/v1/voice/status` and keeps settings in localStorage                                                                                            | Done 17 Dec (UI tests with fake engines; playground builds; real gateway reports OpenAI transcription) |
 | 5     | In Kalantra's panel (web and desktop) since 24 Dec, tested with a fake microphone on the desktop; try it in a real browser with a microphone (Chrome or Edge); a live speech test once `ELEVENLABS_API_KEY` is set (transcription already uses the OpenAI key)                                                                                                                  | Open: needs a person at a mic                                                                          |
 
-Not supported from the branch: redo (undo only). Replies to typed messages are not spoken, only replies to spoken ones (fewer billed characters). Transcription and speech prices are not in the gateway's price table yet.
+"Redo" came over on 31 Dec: it brings back the change Tantra undid last, unless something changed since (session, adapter and simulator tests). Replies to typed messages are not spoken, only replies to spoken ones (fewer billed characters). Transcription and speech prices are not in the gateway's price table yet.
 
 ## Audit (17 Dec)
 

@@ -79,6 +79,9 @@ const REJECT =
 const UNDO =
   /^((can|could|would|will) you )?(please )?(undo|revert|roll ?back)( (that|it|this|the last (change|edit)|what you (just )?did|your (last )?(change|edit)s?))?( for me)?( please)?$/;
 
+const REDO =
+  /^((can|could|would|will) you )?(please )?(redo|re-do|re-?apply)( (that|it|this|the last (change|edit)|what you (just )?undid))?( for me)?( please)?$/;
+
 const normalize = (text: string) =>
   text
     .toLowerCase()
@@ -88,12 +91,16 @@ const normalize = (text: string) =>
 
 /**
  * Deterministic shortcuts that skip the model: approving or rejecting a pending
- * plan, and a plain "undo that". Anything longer goes through understanding.
+ * plan, and a plain "undo that" or "redo that". Anything longer goes through understanding.
  */
-export function preRoute(text: string, pendingApproval: boolean): "approve" | "reject" | "undo" | undefined {
+export function preRoute(
+  text: string,
+  pendingApproval: boolean,
+): "approve" | "reject" | "undo" | "redo" | undefined {
   const t = normalize(text);
   if (pendingApproval && APPROVE.test(t)) return "approve";
   if (pendingApproval && REJECT.test(t)) return "reject";
   if (UNDO.test(t)) return "undo";
+  if (REDO.test(t)) return "redo";
   return undefined;
 }

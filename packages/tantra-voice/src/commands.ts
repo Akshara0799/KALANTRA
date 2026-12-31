@@ -1,6 +1,6 @@
 /**
  * Voice-only commands, handled at once without the AI. Approving, rejecting and
- * undoing are not here: they go to the session like typed text, whose pre-router
+ * undoing or redoing are not here: they go to the session like typed text, whose pre-router
  * handles them the same way for both (ADR 0011).
  */
 import type { AutonomyMode } from "@kalantra/tantra-contracts";

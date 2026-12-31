@@ -3,7 +3,7 @@
  *
  * A spoken request goes to `session.send()` exactly like typed text, so it gets
  * the same understanding, planning, approval, safeguards, verification and
- * undo. "Apply", "cancel" and "undo that" are ordinary messages the session's
+ * undo. "Apply", "cancel", "undo that" and "redo that" are ordinary messages the session's
  * pre-router handles. Only stop, repeat and mode switches are voice commands.
  *
  * Behaviour carried over from the VOICE branch (src/main.js):
@@ -295,7 +295,7 @@ export class VoiceController extends Emitter<{ state: VoiceState }> {
     let timedOut = false;
     // A slow answer gets a short spoken acknowledgment, so silence never feels like a crash.
     const filler = setTimeout(() => {
-      if (this.busy && !this.input.listening) void this.say("One moment.", { followUp: false });
+      if (this.busy && !this.input.listening) void this.say("One moment.", { followUp: false, filler: true });
     }, this.fillerMs);
     const timeout = setTimeout(() => {
       if (this.session.getState().status === "thinking") {
@@ -304,7 +304,7 @@ export class VoiceController extends Emitter<{ state: VoiceState }> {
       } else if (!this.input.listening) {
         // A running plan finishes (or rolls back) on its own; cancelling it here would
         // throw away media that may already be paid for.
-        void this.say("Still working on it.", { followUp: false });
+        void this.say("Still working on it.", { followUp: false, filler: true });
       }
     }, this.timeoutMs);
     try {
@@ -328,8 +328,9 @@ export class VoiceController extends Emitter<{ state: VoiceState }> {
   }
 
   /** Speaks a line (when replies are spoken), then listens again in hands-free mode. */
-  private async say(text: string, { followUp = true } = {}): Promise<void> {
-    this.lastSpoken = text;
+  private async say(text: string, { followUp = true, filler = false } = {}): Promise<void> {
+    // "Repeat" repeats an answer, not the "One moment" said while it was prepared.
+    if (!filler) this.lastSpoken = text;
     this.update();
     if (this.settings.speakReplies && this.output.supported) {
       if (this.input.listening && !this.settings.bargeIn) this.input.cancel();

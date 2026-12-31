@@ -704,6 +704,29 @@ describe("engine failures and transactions", () => {
     );
   });
 
+  it("redoes the change it undid, and refuses once the user edited the project", async () => {
+    const { engine, ids, port } = setup();
+    const { clip } = await clipBy(port, "Demo");
+    const { tx } = await run(port, {
+      type: "clip.trim",
+      clipId: clip.id,
+      trimStartFrames: 0,
+      trimEndFrames: 10,
+      ripple: false,
+    });
+    const trimmed = (await clipBy(port, "Demo")).clip;
+    await port.undo(tx.txId);
+    await port.redo(tx.txId);
+    expect((await clipBy(port, "Demo")).clip).toEqual(trimmed);
+    // The redone change is the latest one again, so it can be undone.
+    await port.undo(tx.txId);
+    expect((await clipBy(port, "Demo")).clip).toEqual(clip);
+    await engine.userEdit("clip.audioGain", { clips: [ids.get("clip_bgm")], mode: "set", db: -3 });
+    await expect(port.redo(tx.txId)).rejects.toSatisfy(
+      (e) => isPortError(e) && e.error.code === "TRANSACTION_CONFLICT",
+    );
+  });
+
   it("records Tantra's commits and undos in recentActions", async () => {
     const { port } = setup();
     const { clip } = await clipBy(port, "Demo");

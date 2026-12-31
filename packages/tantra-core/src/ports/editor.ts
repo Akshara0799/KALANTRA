@@ -23,6 +23,9 @@ import type {
  *   rollback() restores the exact pre-transaction state (ENG-011).
  * - undo(txId) reverts a committed Tantra transaction. If later edits depend on
  *   it, the editor rejects with TRANSACTION_CONFLICT instead of guessing.
+ * - redo(txId) is optional: it reapplies the transaction undo() reverted last, as one
+ *   undo step under the same id. Anything changed since rejects with
+ *   TRANSACTION_CONFLICT and changes nothing.
  * - Methods reject with PortError (ports/errors.ts).
  * - simulate() is optional: a pure dry run of commands on a copy of a snapshot,
  *   used to preview plans whose later steps use an earlier step's result
@@ -52,6 +55,7 @@ export interface EditorPort {
   commit(txId: TxId): Promise<TransactionOutcome>;
   rollback(txId: TxId): Promise<TransactionOutcome>;
   undo(txId: TxId): Promise<TransactionOutcome>;
+  redo?(txId: TxId): Promise<TransactionOutcome>;
   subscribe(listener: (event: EditorEvent) => void): () => void;
   simulate?: SimulateCommands;
   query?: QueryEditor;

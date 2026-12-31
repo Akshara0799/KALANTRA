@@ -116,6 +116,8 @@ export interface ExecutionResult {
   notUndoable?: string[];
   baseRevision: number;
   finalRevision: number;
+  /** Undo only: the change it took back, and the timeline just before (what a redo must restore). */
+  reverted?: { txId: TxId; timelineFingerprint: string };
   /**
    * Undo only: the ledger had no record of that change (for example after a
    * reload with a fresh ledger), so the result could not be checked against the
@@ -839,6 +841,7 @@ export class PlanExecutor {
     outcome.status =
       outcome.verification.passed && outcome.invariantViolations.length === 0 ? "succeeded" : "failed";
     const final: ExecutionResult = {
+      reverted: { txId, timelineFingerprint: timelineFingerprint(before) },
       ...result(
         outcome.status === "succeeded" ? "committed" : "rolled_back",
         after.revision,

@@ -207,6 +207,8 @@ export class KalantraEditor implements EditorPort {
   private projectId: string | undefined;
   private tx: OpenTx | undefined;
   private readonly committed: CommittedTx[] = [];
+  /** The transaction undo() reverted last, while a redo can still bring it back. */
+  private undone: { tx: CommittedTx; engineRevisionAfter: number } | undefined;
   private readonly actions: ActionRecord[] = [];
   private readonly generated = new Map<string, GeneratedAsset>();
   private offset = 0;
@@ -434,13 +436,42 @@ export class KalantraEditor implements EditorPort {
       }
       await this.undoSteps(last.steps, false);
       this.committed.pop();
+      const undoneAt = (await this.engine<KProjectInspect>("project.inspect")).revision;
       await this.restoreGenerated();
       const after = (await this.engine<KProjectInspect>("project.inspect")).revision;
       const revision = this.reported(after);
+      // Putting generated media back in the bin is an edit, which ends the editor's redo.
+      this.undone = after === undoneAt ? { tx: last, engineRevisionAfter: after } : undefined;
       this.record({ origin: "tantra", label: `Undo: ${last.label}`, affectedClipIds: [] });
       this.markSeen(after);
       this.emit({ type: "project.changed", revision, origin: "tantra" });
       return { txId, outcome: "rolled_back", revision };
+    });
+  }
+
+  redo(txId: TxId): Promise<TransactionOutcome> {
+    return this.serial(async () => {
+      if (this.tx)
+        throw this.portError("TRANSACTION_CONFLICT", "Finish the open transaction before redoing.");
+      const undone = this.undone;
+      const engineRevision = (await this.engine<KProjectInspect>("project.inspect")).revision;
+      if (!undone || undone.tx.txId !== txId || engineRevision !== undone.engineRevisionAfter) {
+        throw this.portError("TRANSACTION_CONFLICT", "The project changed since that change was undone.");
+      }
+      this.undone = undefined;
+      for (let i = 0; i < undone.tx.steps; i++) await this.engine("edit.redo");
+      const after = (await this.engine<KProjectInspect>("project.inspect")).revision;
+      const revision = this.reported(after);
+      this.committed.push({ ...undone.tx, engineRevisionAfter: after });
+      this.record({
+        origin: "tantra",
+        label: undone.tx.label,
+        txId,
+        affectedClipIds: [],
+      });
+      this.markSeen(after);
+      this.emit({ type: "project.changed", revision, origin: "tantra" });
+      return { txId, outcome: "committed", revision };
     });
   }
 

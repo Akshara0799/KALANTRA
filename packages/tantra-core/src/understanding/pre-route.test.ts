@@ -45,6 +45,13 @@ describe("preRoute (shared by typed and spoken input)", () => {
     }
   });
 
+  it("recognizes a plain redo", () => {
+    for (const text of ["redo", "Redo that.", "Can you redo it, please?", "redo the last change"]) {
+      expect(preRoute(text, false), text).toBe("redo");
+    }
+    expect(preRoute("redo the intro with a faster cut", false)).toBeUndefined();
+  });
+
   it("sends anything longer to understanding", () => {
     for (const text of [
       "yes and also trim the intro",

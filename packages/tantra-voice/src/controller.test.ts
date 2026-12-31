@@ -218,6 +218,20 @@ describe("VoiceController", () => {
     expect(output.spoken).toEqual(["One moment.", "Here's the plan. Reply yes to apply it."]);
   });
 
+  it("repeats the last answer, not the filler said while preparing the next one", async () => {
+    vi.useFakeTimers();
+    const { session, input, output } = setup();
+    session.reply = () => Promise.resolve({ outcome: "answer", reply: "Two clips." });
+    input.say("how many clips");
+    await vi.advanceTimersByTimeAsync(0);
+    session.reply = () => new Promise(() => undefined);
+    input.say("make a promo");
+    await vi.advanceTimersByTimeAsync(2500);
+    input.say("repeat that");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(output.spoken).toEqual(["Two clips.", "One moment.", "Two clips."]);
+  });
+
   it("cancels an answer still being prepared after 30 seconds and speaks the turn's own line", async () => {
     vi.useFakeTimers();
     const { session, input, output } = setup();

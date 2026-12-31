@@ -134,6 +134,9 @@ export class EditorSim implements EditorPort {
   private committed: ProjectSnapshot;
   private tx: OpenTransaction | undefined;
   private readonly history: CommittedTransaction[] = [];
+  /** The transaction undo() reverted last, while a redo can still bring it back. */
+  private undone:
+    { entry: CommittedTransaction; after: ProjectSnapshot; undoneFingerprint: string } | undefined;
   private readonly listeners = new Set<(event: EditorEvent) => void>();
   private readonly injections: Array<FailureInjection & { remaining: number }> = [];
   private readonly clock: Clock;
@@ -303,9 +306,41 @@ export class EditorSim implements EditorPort {
       restored.sequence.tracks.some((t) => t.clips.some((c) => c.id === id)),
     );
     this.recordAction(restored, { origin: last.origin, label: `Undo: ${last.label}`, affectedClipIds: [] });
+    this.undone = { entry: last, after: this.committed, undoneFingerprint: structuralFingerprint(restored) };
     this.committed = restored;
     this.emit({ type: "project.changed", revision: restored.revision, origin: last.origin });
     return { txId, outcome: "rolled_back", revision: restored.revision };
+  }
+
+  async redo(txId: TxId): Promise<TransactionOutcome> {
+    if (this.tx) throw this.portError("TRANSACTION_CONFLICT", "Finish the open transaction before redoing.");
+    const undone = this.undone;
+    if (
+      !undone ||
+      undone.entry.txId !== txId ||
+      structuralFingerprint(this.committed) !== undone.undoneFingerprint
+    ) {
+      throw this.portError("TRANSACTION_CONFLICT", "The project changed since that change was undone.");
+    }
+    this.undone = undefined;
+    const redone = clone(undone.after);
+    redone.revision = this.committed.revision + 1;
+    redone.selection = structuredClone(this.committed.selection);
+    redone.selection.clipIds = redone.selection.clipIds.filter((id) =>
+      redone.sequence.tracks.some((t) => t.clips.some((c) => c.id === id)),
+    );
+    redone.playheadFrame = this.committed.playheadFrame;
+    redone.recentActions = this.committed.recentActions;
+    this.recordAction(redone, {
+      origin: undone.entry.origin,
+      label: undone.entry.label,
+      txId,
+      affectedClipIds: [],
+    });
+    this.committed = redone;
+    this.history.push({ ...undone.entry, afterFingerprint: structuralFingerprint(redone) });
+    this.emit({ type: "project.changed", revision: redone.revision, origin: undone.entry.origin });
+    return { txId, outcome: "committed", revision: redone.revision };
   }
 
   subscribe(listener: (event: EditorEvent) => void): () => void {

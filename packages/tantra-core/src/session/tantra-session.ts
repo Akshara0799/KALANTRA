@@ -24,6 +24,8 @@ import {
   type TantraPolicy,
   type ToolManifest,
   type ToolRegistry,
+  type TxId,
+  timelineFingerprint,
 } from "@kalantra/tantra-contracts";
 import { EMPTY_FOCUS, renderContext, type FocusMemory } from "../context/context-pack";
 import { buildHandles, idsToHandles, nameHandles, type HandleMap } from "../context/handles";
@@ -41,6 +43,7 @@ import { makePlan } from "../planning/planner";
 import { decide, permissionSteps, type PlanDecision } from "../policy/permission-engine";
 import { systemClock, type Clock } from "../ports/clock";
 import type { EditorPort, SimulateCommands } from "../ports/editor";
+import { isPortError } from "../ports/errors";
 import type { MediaToolsPort } from "../ports/media-tools";
 import type { StudioPort } from "../ports/studio";
 import type { ModelPort } from "../ports/model";
@@ -355,6 +358,10 @@ export class TantraSession {
   private lastStudio:
     | { undos: Array<{ call: StudioCall; description: string }>; notUndoable: string[]; txId?: string }
     | undefined;
+  /** The change "undo" took back last, for "redo". Kept for this session only. */
+  private lastUndone: { txId: TxId; timelineFingerprint: string } | undefined;
+  /** The change whose Kalantra Studio part was taken back too: a redo brings back only the timeline. */
+  private undoneOnStudio: string | undefined;
   /** Set when this turn's model text was rewritten by the claim guard. */
   private claimRewritten = false;
   /** Tantra committed a change (or kept generated media) earlier in this session. */
@@ -616,16 +623,24 @@ export class TantraSession {
       return [];
     }
     const handles = buildHandles(snapshot);
-    const undone = new Set(entries.filter((e) => e.status === "undone" && e.txId).map((e) => e.txId));
+    // A change undone and then redone has two "committed" entries: the newest entry decides.
+    const latest = new Map<string, string>();
+    const listed = new Set<string>();
     const items: HistoryEntry[] = [];
     for (const e of [...entries].reverse()) {
+      if (e.txId && (e.status === "undone" || e.status === "committed") && !latest.has(e.txId))
+        latest.set(e.txId, e.status);
       if (e.status === "undone" || e.status === "needs_approval") continue;
       const applied = e.status === "committed";
+      if (applied && e.txId) {
+        if (listed.has(e.txId)) continue;
+        listed.add(e.txId);
+      }
       items.push({
         id: e.planId,
         ...(e.txId ? { txId: e.txId } : {}),
         goal: nameHandles(e.goal, handles, snapshot),
-        status: applied ? (e.txId && undone.has(e.txId) ? "undone" : "applied") : "not_applied",
+        status: applied ? (e.txId && latest.get(e.txId) === "undone" ? "undone" : "applied") : "not_applied",
         steps: e.steps.map((s) => ({ description: s.description, status: s.status })),
         at: e.at,
         canUndo: false,
@@ -676,6 +691,7 @@ export class TantraSession {
     if (route === "approve") return this.approvePending(text);
     if (route === "reject") return this.rejectPending(text);
     if (this.pending) this.pending = undefined;
+    if (route === "redo") return this.redoLast(text);
     return this.runTurn(text, { undo: route === "undo", replanned: false });
   }
 
@@ -1105,6 +1121,7 @@ export class TantraSession {
     this.progress = undefined;
     this.running = undefined;
     this.countSpend(result);
+    if (result.status === "committed" && result.reverted) this.lastUndone = result.reverted;
     if (result.status === "committed" && result.kind === "edit") {
       const studio = result.steps.filter((st) => st.studioDone);
       this.lastStudio =
@@ -1241,6 +1258,7 @@ export class TantraSession {
       const latest = handles.resolve("X1", "transaction");
       if (last.txId && latest === last.txId) {
         // The same plan changed the timeline too: that is undone next, in this turn.
+        if (last.undos.length > 0) this.undoneOnStudio = last.txId;
         this.ignoredNote = lines.join("\n");
       } else {
         return this.finishTurn({
@@ -1283,6 +1301,64 @@ export class TantraSession {
       resolved: [],
     };
     return this.handlePlan(base, plan, snapshot, handles, { replanned: false });
+  }
+
+  /**
+   * "Redo that": brings back the change Tantra undid last, exactly as it was approved, with no
+   * model call. It runs without a new approval (the user asked for this very change twice), but
+   * never in Assistant mode, and only while nothing else has changed since the undo.
+   */
+  private async redoLast(request: string): Promise<TurnRecord> {
+    const refuse = (reply: string) => this.finishTurn({ request, outcome: "refuse", reply });
+    const undone = this.lastUndone;
+    const editor = this.options.editor;
+    if (!undone) return refuse("I haven't undone a change that I can redo.");
+    if (this.mode === "assistant") {
+      return refuse(
+        "In Assistant mode I don't change the timeline. Switch to Copilot or Autopilot to redo it.",
+      );
+    }
+    if (!editor.redo) return refuse("This editor can't redo my changes. Use its own Redo instead.");
+    this.setStatus("executing");
+    try {
+      const record = await this.ledger.findByTx(undone.txId);
+      const before = await editor.getSnapshot();
+      this.lastUndone = undefined;
+      await editor.redo(undone.txId);
+      const after = await editor.getSnapshot();
+      if (record) {
+        // The change stands even if the ledger cannot be written (as for an undo, audit v2 N-09).
+        await this.ledger
+          .record({
+            ...record,
+            baseRevision: before.revision,
+            finalRevision: after.revision,
+            preTimelineFingerprint: timelineFingerprint(before),
+            at: this.clock.isoNow(),
+          })
+          .catch(() => undefined);
+      }
+      this.changedBefore = true;
+      const what = record ? nameHandles(record.goal, buildHandles(after), after) : "your last change";
+      const exact = timelineFingerprint(after) === undone.timelineFingerprint;
+      return this.finishTurn({
+        request,
+        outcome: "execute",
+        reply: [
+          `Redone: ${what}.`,
+          exact ? "" : "The timeline is not exactly as it was before the undo, so check it.",
+          this.undoneOnStudio === undone.txId ? "Its Kalantra Studio part stays taken back." : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      });
+    } catch (error) {
+      return refuse(
+        isPortError(error) && error.error.code === "TRANSACTION_CONFLICT"
+          ? "The project changed since that undo, so I can't redo it. Nothing was changed."
+          : "The editor couldn't redo that change. Check the timeline before you go on.",
+      );
+    }
   }
 
   private async reply(
