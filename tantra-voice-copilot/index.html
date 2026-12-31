@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tantra voice playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<header>
+  <h1>Tantra voice playground</h1>
+  <span class="proj">Project: Launch promo (demo)</span>
+  <span class="proj" id="brain"></span>
+  <span id="status" data-s="ready" role="status">Ready</span>
+</header>
+<main>
+  <section class="left">
+    <div class="card">
+      <h2><span id="tlInfo">Timeline</span><span>Click a clip to select it</span></h2>
+      <div class="tl">
+        <div class="ruler" id="ruler"></div>
+        <div id="lanes"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Media bin</h2>
+      <div class="bin" id="bin"></div>
+    </div>
+    <div class="card">
+      <h2><span>Tantra action history</span>
+        <span class="tools"><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="redo" disabled>Redo</button><button class="btn" id="reset">Reset project</button></span></h2>
+      <div class="hist" id="hist"></div>
+    </div>
+  </section>
+  <aside>
+    <div class="modes" role="group" aria-label="Tantra mode">
+      <button data-m="assistant">Assistant</button>
+      <button data-m="copilot" aria-pressed="true">Copilot</button>
+      <button data-m="autopilot">Autopilot</button>
+    </div>
+    <p id="modeHint"></p>
+    <div id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <div class="voice">
+      <div class="vrow">
+        <button id="mic" data-s="idle" aria-label="Talk to Tantra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.6a6 6 0 0 0 5-5.9Z"/></svg></button>
+        <div id="live">Press the mic or the space bar and speak. Pause, or press again, to send. Press again while Tantra talks to interrupt.</div>
+      </div>
+      <p id="note"></p>
+      <form id="f"><label class="sr" for="q">Ask Tantra</label><input id="q" autocomplete="off" placeholder="Or type to Tantra..."><button class="btn pri">Send</button></form>
+      <details class="set"><summary>Voice settings</summary><div>
+        <label>Listening <select id="sttEngine"><option value="auto">OpenAI</option><option value="browser">Browser</option></select></label>
+        <label>Voice engine <select id="ttsEngine"><option value="auto">ElevenLabs</option><option value="browser">Browser</option></select></label>
+        <label>Voice <select id="voice"><option value="">System default</option></select></label>
+        <label>Speed <select id="rate"><option value="0.9">0.9x</option><option value="1" selected>1x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option></select></label>
+        <label>Send after pause <select id="pause"><option value="0">Off</option><option value="900">0.9 s</option><option value="1300" selected>1.3 s</option><option value="2000">2 s</option></select></label>
+        <label><input type="checkbox" id="speak" checked> Speak replies</label>
+        <label><input type="checkbox" id="handsfree"> Hands-free (listen again after each reply)</label>
+        <label><input type="checkbox" id="bargein"> Interrupt by voice (use headphones)</label>
+      </div></details>
+      <div id="metric"></div>
+    </div>
+  </aside>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

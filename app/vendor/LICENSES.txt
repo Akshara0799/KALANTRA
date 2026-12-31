@@ -1,0 +1,7 @@
+Third-party code in this folder
+- Mediabunny 1.66.8, Mozilla Public License 2.0, https://github.com/Vanilagy/mediabunny
+- fflate, MIT License, https://github.com/101arrowz/fflate
+- libraw-wasm 1.6.0, ISC License; contains LibRaw, LGPL 2.1 or CDDL 1.0, https://www.libraw.org
+- opentype.js, MIT License, https://github.com/opentypejs/opentype.js
+- polygon-clipping, MIT License, https://github.com/mfogel/polygon-clipping
+Fonts in ../fonts: Inter and JetBrains Mono, SIL Open Font License 1.1. Icons: Lucide, ISC License.
