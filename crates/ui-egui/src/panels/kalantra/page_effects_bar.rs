@@ -313,7 +313,7 @@ fn preview_tile(app: &mut kalantraApp, ui: &mut egui::Ui, label: &str, id: &str,
     );
 
     super::key(&format!("kalantra.effects.tile.{id}"), &resp, label);
-    resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, is_sel, label));
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, is_sel, label));
     let hint = match tile {
         Tile::Effect { .. } => format!("{label}: click to apply to the selected clip"),
         Tile::Transition => format!("{label}: click to add at the selected clips' cuts, or at the cut under the playhead"),

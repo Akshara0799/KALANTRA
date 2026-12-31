@@ -141,12 +141,10 @@ fn entrance_controls(app: &mut kalantraApp, ui: &mut egui::Ui) {
         }
         ui.separator();
         let easing = Ease::ALL.iter().find(|(e, _, _)| *e == set.ease).map_or("", |(_, _, name)| name);
-        let combo = egui::ComboBox::from_id_salt("kalantra.motion.ease").selected_text(easing).width(92.0).show_ui(ui, |ui| {
-            for (ease, _, name) in Ease::ALL {
-                ui.selectable_value(&mut set.ease, ease, name);
-            }
-        });
-        super::key("kalantra.motion.ease", &combo.response, "Easing");
+        for (ease, id, name) in Ease::ALL {
+            let r = ui.selectable_value(&mut set.ease, ease, RichText::new(name).size(10.0));
+            super::key(&format!("kalantra.motion.ease.{id}"), &r, name);
+        }
         ease_curve(ui, set.ease);
         let length = ui.label("Length");
         ui.add(egui::DragValue::new(&mut set.seconds).range(0.1..=MAX_ENTRANCE_SECONDS).speed(0.02).max_decimals(2).suffix(" s")).labelled_by(length.id);

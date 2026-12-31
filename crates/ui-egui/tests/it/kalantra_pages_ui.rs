@@ -142,6 +142,7 @@ fn the_motion_page_adds_a_template_animates_it_and_locks_its_track() {
     d.click("kalantra.motion.template.bars");
     let clip = d.app().session.state.selection[0].0;
     d.click("kalantra.motion.move.fade");
+    d.click("kalantra.motion.ease.bounce");
     d.click("kalantra.motion.animateIn");
     let keys = |d: &mut Driver| {
         let q = d.app().session.active_sequence().unwrap();
