@@ -1,0 +1,122 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "audio_processing"
+     ],
+     "references": [
+      {
+       "text": "my narration track",
+       "kind": "track",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "T3",
+        "C4"
+       ]
+      }
+     ],
+     "summary": "Clean the hiss from the narration audio."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1257,
+     "outputTokens": 207,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000115
+    },
+    "latencyMs": 6999
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Remove hiss from the narration on track A2.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"C4\",\"operations\":[\"hiss_reduction\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2389,
+     "outputTokens": 164,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000069
+    },
+    "latencyMs": 7633
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Remove hiss from the narration audio.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "media.cleanup_audio",
+       "inputJson": "{\"asset\":\"M4\",\"operations\":[\"hiss_reduction\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 2507,
+     "outputTokens": 166,
+     "cacheReadTokens": 2042,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000075
+    },
+    "latencyMs": 8235
+   }
+  ]
+ }
+]

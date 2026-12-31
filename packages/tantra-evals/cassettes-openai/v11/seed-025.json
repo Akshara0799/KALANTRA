@@ -1,0 +1,86 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro clip",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      },
+      {
+       "text": "that same intro clip",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Delete the Intro clip, then move that same clip to the end of the video."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1266,
+     "outputTokens": 95,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000087
+    },
+    "latencyMs": 3364
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "clarify",
+     "goal": "Resolve whether to delete the intro clip or move it to the end.",
+     "steps": [],
+     "question": "Should I delete the intro clip, or keep it and move it to the end of the video?",
+     "reason": "conflicting_instruction",
+     "candidates": [
+      "C1"
+     ],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3772,
+     "outputTokens": 133,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000069
+    },
+    "latencyMs": 5913
+   }
+  ]
+ }
+]

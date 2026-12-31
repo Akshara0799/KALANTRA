@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src", "vite.config.ts"],
+  // Tests that need Node (backend-ts in process) are checked by the root tsconfig.
+  "exclude": ["src/**/*.node.test.ts"]
+}

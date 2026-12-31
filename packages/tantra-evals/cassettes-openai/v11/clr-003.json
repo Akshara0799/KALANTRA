@@ -1,0 +1,46 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "it",
+       "kind": "clip",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+       ]
+      }
+     ],
+     "summary": "Delete the clip you mean."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1250,
+     "outputTokens": 166,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000104
+    },
+    "latencyMs": 6089
+   }
+  ]
+ }
+]

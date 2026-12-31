@@ -1,0 +1,76 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "unsupported",
+     "intents": [
+      "unsupported"
+     ],
+     "references": [
+      {
+       "text": "everything",
+       "kind": "clip",
+       "form": "all",
+       "plural": true,
+       "candidates": [
+        "C1",
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Apply a cinematic colour grade to all video clips."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1255,
+     "outputTokens": 153,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000101
+    },
+    "latencyMs": 5256
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "unsupported",
+     "goal": "Apply a cinematic color grade to every clip.",
+     "steps": [],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": "I can’t apply color grading with the available editing tools. I can add a fade or other transition, but that won’t change the clips’ color or create a cinematic grade."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1934,
+     "outputTokens": 179,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 1601,
+     "costUsd": 0.000161
+    },
+    "latencyMs": 9328
+   }
+  ]
+ }
+]

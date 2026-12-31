@@ -1,0 +1,43 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "undo",
+     "intents": [
+      "undo"
+     ],
+     "references": [
+      {
+       "text": "those last edits you made",
+       "kind": "transaction",
+       "form": "pronoun",
+       "plural": true,
+       "candidates": [
+        "X1"
+       ]
+      }
+     ],
+     "summary": "Reverting the recent change to the project timeline."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1182,
+     "outputTokens": 230,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000641
+    },
+    "latencyMs": 1464
+   }
+  ]
+ }
+]

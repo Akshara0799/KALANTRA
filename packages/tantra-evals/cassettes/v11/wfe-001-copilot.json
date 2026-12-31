@@ -1,0 +1,112 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      },
+      {
+       "text": "the background music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      },
+      {
+       "text": "the music",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C3"
+       ]
+      }
+     ],
+     "summary": "Fade out the Demo clip, set the Background Music volume to 30%, and add a fade-out to the Background Music."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1168,
+     "outputTokens": 336,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000796
+    },
+    "latencyMs": 1100
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Fade the demo out, set background music volume to 30%, and fade out the music.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\": \"C2\", \"edge\": \"out\", \"type\": \"fade_out\", \"durationSec\": 1}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.set_clip_volume",
+       "inputJson": "{\"clip\": \"C3\", \"volumePercent\": 30}",
+       "origin": "user"
+      },
+      {
+       "id": "s3",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\": \"C3\", \"edge\": \"out\", \"type\": \"fade_out\", \"durationSec\": 1}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3821,
+     "outputTokens": 655,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001938
+    },
+    "latencyMs": 2046
+   }
+  ]
+ }
+]

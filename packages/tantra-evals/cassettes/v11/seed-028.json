@@ -1,0 +1,122 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "speech_lookup",
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the section where I discuss pricing",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Find the part of the clip where pricing is discussed and trim the beginning of the video to start at that point."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1027,
+     "outputTokens": 250,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000632
+    },
+    "latencyMs": 1520
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Find the pricing discussion and trim the start of the video.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "speech.transcribe",
+       "inputJson": "{\"asset\": \"C1\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3837,
+     "outputTokens": 133,
+     "cacheReadTokens": 1759,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000763
+    },
+    "latencyMs": 994
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Find the pricing discussion and trim the start of the video.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "speech.transcribe",
+       "inputJson": "{\"asset\": \"M1\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3945,
+     "outputTokens": 328,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001478
+    },
+    "latencyMs": 38102
+   }
+  ]
+ }
+]

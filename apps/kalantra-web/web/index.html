@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Kalantra Studio — Browser Video Editor, Color Grading, VFX & AI</title>
+  <meta name="description" content="Kalantra Studio is a fast browser-based professional video editor with timeline cutting, color grading, audio mixing, VFX, captions, and Tantra AI co-director.">
+  <meta name="keywords" content="Kalantra Studio, Kalantra, browser video editor, online video editor, WebGPU video editor, color grading, VFX, Tantra AI, WebAssembly">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kalantra Studio — Browser Video Editor & AI Post-Production">
+  <meta property="og:description" content="Edit video, grade color, mix audio, craft VFX, and direct edits with Tantra AI directly in your browser.">
+  <meta property="og:image" content="splash.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kalantra Studio — Browser Video Editor">
+  <meta name="twitter:description" content="Professional timeline editing, color grading, VFX, and Tantra AI directly in your browser.">
+  <meta name="twitter:image" content="splash.jpg">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0e12; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #loading {
+      position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px;
+      align-items: center; justify-content: center; background: #0c0e12; color: #c9c9cc;
+      font: 13px/1.4 system-ui, sans-serif; pointer-events: none; z-index: 5;
+    }
+    #loading .splash-frame {
+      width: min(720px, 88vw); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(224, 169, 72, 0.42);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+      background: #0c0e12;
+    }
+    #loading .splash-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    #loading .bar-track {
+      width: min(320px, 60vw); height: 3px; border-radius: 99px; background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    #loading .bar-fill {
+      width: 38%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #2e7d9b, #e0a948, #f5be58);
+      animation: kalantraSlide 1.3s ease-in-out infinite;
+    }
+    @keyframes kalantraSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(280%); }
+    }
+    #loading .err { color: #ff8a7a; white-space: pre-wrap; max-width: 70ch; pointer-events: auto; padding: 0 16px; }
+    #fatal {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      background: rgba(12, 14, 18, 0.9); color: #e6e6e8; font: 14px/1.45 system-ui, sans-serif; z-index: 10;
+    }
+    #fatal.on { display: flex; }
+    #fatal .box { max-width: min(78ch, calc(100vw - 32px)); padding: 20px 24px; background: #171b24; border: 1px solid #2a303c; border-radius: 10px; }
+    #fatal h1 { margin: 0 0 8px; font-size: 17px; color: #ff8a7a; }
+    #fatal pre { max-height: 40vh; overflow: auto; white-space: pre-wrap; font-size: 12px; color: #c9c9cc; }
+    #fatal button { font: inherit; padding: 6px 14px; border: 0; border-radius: 6px; background: #e0a948; color: #0c0e12; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <canvas id="kalantra_canvas"></canvas>
+  <div id="loading">
+    <div class="splash-frame"><img src="splash.jpg" alt="Kalantra Studio"></div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div id="status"></div>
+  </div>
+  <div id="fatal" role="alertdialog" aria-labelledby="fatal-title">
+    <div class="box">
+      <h1 id="fatal-title">Kalantra stopped working</h1>
+      <div>Unsaved changes are kept in the browser every few seconds and come back when you reload.</div>
+      <pre id="fatal-msg"></pre>
+      <button id="fatal-reload" type="button">Reload</button>
+    </div>
+  </div>
+  <script>
+    window.kalantraLoad = {};
+    let lastPanic = null;
+    const consoleError = console.error.bind(console);
+    console.error = (...a) => {
+      const m = a.map(String).join(" ");
+      if (/panicked at|memory allocation of/.test(m)) lastPanic = m;
+      consoleError(...a);
+    };
+    window.kalantraFatal = (what) => {
+      if (window.kalantraLoad.fatal) return;
+      const msg = lastPanic || String(what && (what.stack || what.message) || what);
+      window.kalantraLoad.fatal = msg;
+      const el = document.getElementById("fatal");
+      document.getElementById("fatal-msg").textContent = msg.split("\n\nStack:")[0];
+      el.classList.add("on");
+    };
+    document.getElementById("fatal-reload").onclick = () => location.reload();
+    const isFatal = (e) => e instanceof WebAssembly.RuntimeError || /panicked at|unreachable|memory access out of bounds/.test(String(e && e.message || e));
+    addEventListener("error", (ev) => { if (window.kalantraLoad.readyMs && isFatal(ev.error || ev.message)) window.kalantraFatal(ev.error || ev.message); });
+    addEventListener("unhandledrejection", (ev) => { if (window.kalantraLoad.readyMs && isFatal(ev.reason)) window.kalantraFatal(ev.reason); });
+
+    // Generative media, Tantra and voice go through Kalantra Studio (the page keeps no provider keys).
+  </script>
+  <script type="module">
+    const build = "__FC_BUILD__";
+    const v = build.startsWith("__") ? "" : "?v=" + build;
+    const t0 = performance.now();
+    const params = new URLSearchParams(location.search);
+    try {
+      const { default: init, start } = await import("./kalantra_web.js" + v);
+      await init({ module_or_path: new URL("kalantra_web_bg.wasm" + v, location.href) });
+      window.kalantraLoad.wasmMs = performance.now() - t0;
+      await start("kalantra_canvas");
+      window.kalantraLoad.readyMs = performance.now() - t0;
+    } catch (e) {
+      const text = String(e && e.stack || e);
+      window.kalantraLoad.error = String(e);
+      if (!params.has("webgl") && !params.has("cpu") && /wgpu|webgpu|requestDevice|requestAdapter|GPUDevice|surface/i.test(text)) {
+        params.set("webgl", "");
+        location.replace(location.pathname + "?" + params.toString().replace(/=(&|$)/g, "$1") + location.hash);
+      } else {
+        const s = document.getElementById("status");
+        if (s) { s.className = "err"; s.textContent = "Kalantra failed to start:\n" + text; }
+      }
+    }
+  </script>
+</body>
+</html>

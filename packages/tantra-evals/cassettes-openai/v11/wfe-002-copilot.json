@@ -1,0 +1,115 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro video",
+       "kind": "asset",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "M1"
+       ]
+      },
+      {
+       "text": "the end of V1",
+       "kind": "track",
+       "form": "positional",
+       "plural": false,
+       "candidates": [
+        "T1"
+       ]
+      },
+      {
+       "text": "the demo",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      },
+      {
+       "text": "it",
+       "kind": "clip",
+       "form": "pronoun",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      }
+     ],
+     "summary": "Add the intro video after the demo at the end of V1, then fade it out."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1269,
+     "outputTokens": 284,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000134
+    },
+    "latencyMs": 11794
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Place the intro video after the demo on V1 and fade it out.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.add_asset",
+       "inputJson": "{\"asset\":\"M1\",\"track\":\"T1\",\"startSec\":23}",
+       "origin": "user"
+      },
+      {
+       "id": "s2",
+       "tool": "timeline.apply_transition",
+       "inputJson": "{\"clip\":\"@s1.clip\",\"edge\":\"out\",\"type\":\"fade_out\"}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3797,
+     "outputTokens": 242,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000097
+    },
+    "latencyMs": 6831
+   }
+  ]
+ }
+]

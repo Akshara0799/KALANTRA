@@ -1,0 +1,91 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the intro",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C1"
+       ]
+      },
+      {
+       "text": "the demo clips",
+       "kind": "clip",
+       "form": "named",
+       "plural": true,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Delete the Intro and Demo clips."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1255,
+     "outputTokens": 158,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000102
+    },
+    "latencyMs": 5189
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Delete the Intro and Demo clips from the timeline.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\":[\"C1\",\"C2\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3759,
+     "outputTokens": 142,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.00007
+    },
+    "latencyMs": 4574
+   }
+  ]
+ }
+]

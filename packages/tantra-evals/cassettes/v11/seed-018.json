@@ -1,0 +1,114 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "the background music clip",
+       "kind": "clip",
+       "form": "named",
+       "plural": false,
+       "candidates": [
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Move the 'Background Music' clip to the 10-second mark on the timeline."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1068,
+     "outputTokens": 223,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000602
+    },
+    "latencyMs": 1494
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Move the background music clip to 10 seconds.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.move_clip",
+       "inputJson": "{\"clip\":\"C2\",\"toStartSec\":10}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3698,
+     "outputTokens": 477,
+     "cacheReadTokens": 1749,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001246
+    },
+    "latencyMs": 2059
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "unsupported",
+     "goal": "Move the background music clip C2 to 10 seconds.",
+     "steps": [],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": "I cannot move the background music clip C2 because track T2 (track_a1) is locked and cannot be modified."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "google",
+    "model": "gemini-3.1-flash-lite",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3811,
+     "outputTokens": 313,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.001422
+    },
+    "latencyMs": 1772
+   }
+  ]
+ }
+]

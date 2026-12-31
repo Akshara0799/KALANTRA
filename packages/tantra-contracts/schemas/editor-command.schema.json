@@ -1,0 +1,347 @@
+{
+  "$id": "https://kalantra.local/contracts/tantra/0.5.0/editor-command.schema.json",
+  "title": "EditorCommand",
+  "x-contracts-version": "0.5.0",
+  "x-consumers": "Person 4 produces, Person 1 executes",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clip.trim"
+        },
+        "clipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable timeline clip identifier (editor)."
+        },
+        "trimStartFrames": {
+          "default": 0,
+          "description": "Frames removed from the clip head.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "trimEndFrames": {
+          "default": 0,
+          "description": "Frames removed from the clip tail.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "ripple": {
+          "default": false,
+          "description": "Shift later clips on the same track to close the gap.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "clipId"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clip.split"
+        },
+        "clipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable timeline clip identifier (editor)."
+        },
+        "atFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Sequence frame strictly inside the clip."
+        }
+      },
+      "required": [
+        "type",
+        "clipId",
+        "atFrame"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clip.move"
+        },
+        "clipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable timeline clip identifier (editor)."
+        },
+        "toStartFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Integer frame count on the sequence timebase."
+        },
+        "toTrackId": {
+          "description": "Defaults to the clip's current track.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "onOverlap": {
+          "default": "reject",
+          "type": "string",
+          "enum": [
+            "reject",
+            "overwrite",
+            "insert"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "clipId",
+        "toStartFrame"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clip.delete"
+        },
+        "clipIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Stable timeline clip identifier (editor)."
+          }
+        },
+        "ripple": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "clipIds"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clip.set_volume"
+        },
+        "clipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable timeline clip identifier (editor)."
+        },
+        "volumePercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "muted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "clipId",
+        "volumePercent"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clip.insert"
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable media asset identifier (editor / asset service)."
+        },
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable track identifier (editor)."
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Integer frame count on the sequence timebase."
+        },
+        "durationFrames": {
+          "description": "Required for stills; defaults to source length.",
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sourceInFrame": {
+          "default": 0,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Integer frame count on the sequence timebase."
+        },
+        "onOverlap": {
+          "default": "reject",
+          "type": "string",
+          "enum": [
+            "reject",
+            "overwrite",
+            "insert"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "assetId",
+        "trackId",
+        "startFrame"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "transition.apply"
+        },
+        "clipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable timeline clip identifier (editor)."
+        },
+        "edge": {
+          "type": "string",
+          "enum": [
+            "in",
+            "out",
+            "between"
+          ]
+        },
+        "adjacentClipId": {
+          "description": "Required when edge = 'between'.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transitionType": {
+          "type": "string",
+          "enum": [
+            "cross_dissolve",
+            "fade_in",
+            "fade_out",
+            "dip_to_black"
+          ]
+        },
+        "durationFrames": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Positive integer frame count."
+        }
+      },
+      "required": [
+        "type",
+        "clipId",
+        "edge",
+        "transitionType",
+        "durationFrames"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "title.add"
+        },
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable track identifier (editor)."
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Integer frame count on the sequence timebase."
+        },
+        "durationFrames": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Positive integer frame count."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "style": {
+          "description": "Title template key; editor default when omitted.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "trackId",
+        "startFrame",
+        "durationFrames",
+        "text"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "engine.run"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "description": "Engine command id, e.g. color.setLift."
+        },
+        "params": {
+          "default": {},
+          "description": "The command's parameters.",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "type",
+        "command"
+      ]
+    }
+  ]
+}

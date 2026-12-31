@@ -1,0 +1,83 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "edit",
+     "intents": [
+      "timeline_edit"
+     ],
+     "references": [
+      {
+       "text": "everything on V1",
+       "kind": "clip",
+       "form": "all",
+       "plural": true,
+       "candidates": [
+        "C1",
+        "C2"
+       ]
+      }
+     ],
+     "summary": "Delete all clips on track V1."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1253,
+     "outputTokens": 92,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000086
+    },
+    "latencyMs": 3452
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "Delete the Intro and Demo clips from track V1.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "timeline.delete_clips",
+       "inputJson": "{\"clips\":[\"C1\",\"C2\"]}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 3752,
+     "outputTokens": 108,
+     "cacheReadTokens": 3401,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000062
+    },
+    "latencyMs": 8722
+   }
+  ]
+ }
+]

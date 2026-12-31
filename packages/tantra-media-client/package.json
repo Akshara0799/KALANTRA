@@ -1,0 +1,30 @@
+{
+  "name": "@kalantra/tantra-media-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MediaToolsPort over HTTP for the job service: submit, get, cancel, SSE events with a polling fallback.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx"
+  ],
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "dependencies": {
+    "@kalantra/tantra-contracts": "workspace:*",
+    "@kalantra/tantra-core": "workspace:*"
+  }
+}

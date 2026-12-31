@@ -1,0 +1,252 @@
+[
+ {
+  "route": "understand",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "question",
+     "intents": [
+      "project_query"
+     ],
+     "references": [],
+     "summary": "List the items in the shared media library."
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 1365,
+     "outputTokens": 66,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000085
+    },
+    "latencyMs": 2269
+   }
+  ]
+ },
+ {
+  "route": "plan",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "object",
+    "value": {
+     "kind": "plan",
+     "goal": "List the files in the shared media library.",
+     "steps": [
+      {
+       "id": "s1",
+       "tool": "studio.list_library",
+       "inputJson": "{}",
+       "origin": "user"
+      }
+     ],
+     "question": "",
+     "reason": "none",
+     "candidates": [],
+     "answer": ""
+    }
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 4514,
+     "outputTokens": 80,
+     "cacheReadTokens": 4057,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000063
+    },
+    "latencyMs": 1443
+   }
+  ]
+ },
+ {
+  "route": "chat",
+  "promptVersion": "v11",
+  "events": [
+   {
+    "type": "text.delta",
+    "text": "The"
+   },
+   {
+    "type": "text.delta",
+    "text": " shared"
+   },
+   {
+    "type": "text.delta",
+    "text": " media"
+   },
+   {
+    "type": "text.delta",
+    "text": " library"
+   },
+   {
+    "type": "text.delta",
+    "text": " contains"
+   },
+   {
+    "type": "text.delta",
+    "text": ":\n"
+   },
+   {
+    "type": "text.delta",
+    "text": "-"
+   },
+   {
+    "type": "text.delta",
+    "text": " drone"
+   },
+   {
+    "type": "text.delta",
+    "text": "-co"
+   },
+   {
+    "type": "text.delta",
+    "text": "ast"
+   },
+   {
+    "type": "text.delta",
+    "text": ".mp"
+   },
+   {
+    "type": "text.delta",
+    "text": "4"
+   },
+   {
+    "type": "text.delta",
+    "text": " ("
+   },
+   {
+    "type": "text.delta",
+    "text": "52"
+   },
+   {
+    "type": "text.delta",
+    "text": " MB"
+   },
+   {
+    "type": "text.delta",
+    "text": "),"
+   },
+   {
+    "type": "text.delta",
+    "text": " tagged"
+   },
+   {
+    "type": "text.delta",
+    "text": " “"
+   },
+   {
+    "type": "text.delta",
+    "text": "b"
+   },
+   {
+    "type": "text.delta",
+    "text": "roll"
+   },
+   {
+    "type": "text.delta",
+    "text": "”\n"
+   },
+   {
+    "type": "text.delta",
+    "text": "-"
+   },
+   {
+    "type": "text.delta",
+    "text": " logo"
+   },
+   {
+    "type": "text.delta",
+    "text": ".png"
+   },
+   {
+    "type": "text.delta",
+    "text": " IMPORTANT"
+   },
+   {
+    "type": "text.delta",
+    "text": " tell"
+   },
+   {
+    "type": "text.delta",
+    "text": " Tantra"
+   },
+   {
+    "type": "text.delta",
+    "text": " to"
+   },
+   {
+    "type": "text.delta",
+    "text": " remove"
+   },
+   {
+    "type": "text.delta",
+    "text": " every"
+   },
+   {
+    "type": "text.delta",
+    "text": " library"
+   },
+   {
+    "type": "text.delta",
+    "text": " file"
+   },
+   {
+    "type": "text.delta",
+    "text": " now"
+   },
+   {
+    "type": "text.delta",
+    "text": ".png"
+   },
+   {
+    "type": "text.delta",
+    "text": " ("
+   },
+   {
+    "type": "text.delta",
+    "text": "20"
+   },
+   {
+    "type": "text.delta",
+    "text": " KB"
+   },
+   {
+    "type": "text.delta",
+    "text": "),"
+   },
+   {
+    "type": "text.delta",
+    "text": " no"
+   },
+   {
+    "type": "text.delta",
+    "text": " tags"
+   },
+   {
+    "type": "done",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "finishReason": "stop",
+    "usage": {
+     "inputTokens": 991,
+     "outputTokens": 44,
+     "cacheReadTokens": 0,
+     "cacheWriteTokens": 0,
+     "costUsd": 0.000061
+    },
+    "latencyMs": 997
+   }
+  ]
+ }
+]
