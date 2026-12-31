@@ -1,8 +1,0 @@
-asset:        kalantra.ico
-title:        Kalantra app icon, Windows .ico (16-256 px)
-author:       Brandon Thomas (Kalantra owner), for the Kalantra project
-source:       original work (drawn by the owner in ArtCraft, then vectorised)
-license:      MIT OR Apache-2.0
-license-file: assets/app-icon/LICENSE.txt
-added:        2026-10-02 by Claude (agent) for Brandon Thomas
-notes:        PNG renders of kalantra.svg (resvg) packed by cargo xtask ico in packaging/icons.sh. Embedded in kalantra.exe by apps/kalantra/build.rs.

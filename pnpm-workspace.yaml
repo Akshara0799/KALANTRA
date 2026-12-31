@@ -1,6 +1,0 @@
-packages:
-  - "packages/*"
-  - "apps/*"
-  - "backend-ts"
-allowBuilds:
-  esbuild: true

@@ -1,7 +1,0 @@
-asset:        favicon.png
-title:        Kalantra web app icon (favicon), 256 px
-author:       Kalantra Studio operator (user-supplied)
-source:       user upload (media_1797592382328_f2cbd6f1.png), cropped to central emblem only
-license:      LicenseRef-Kalantra-Studio-Logo
-added:        2026-12-18
-notes:        Used as the browser favicon in apps/kalantra-web/web/index.html and the Kalantra logo in README.md.
