@@ -14,7 +14,7 @@ export interface CatalogCommand {
   menu?: string;
 }
 
-/** Every engine command Tantra's general tools may run (813 of 858). */
+/** Every engine command Tantra's general tools may run (816 of 861). */
 export const ENGINE_COMMANDS: readonly CatalogCommand[] = [
   {
     "id": "audio.toggleScrubbing",
@@ -2233,6 +2233,24 @@ export const ENGINE_COMMANDS: readonly CatalogCommand[] = [
     "label": "Tag Media Item",
     "params": "{\"item\":id,\"tag\":str,\"remove\":bool?}",
     "actionClass": "reversible_edit"
+  },
+  {
+    "id": "kalantra.motion.entrance",
+    "label": "Entrance Animation",
+    "params": "{\"clip\":id?,\"move\":\"fade|rise|slide|grow|none\"=\"rise\",\"ease\":\"linear|easeIn|easeOut|easeInOut|smooth|overshoot|spring|bounce|expo\"=\"smooth\",\"seconds\":f64=0.8} (replaces the position, scale and opacity keyframes in the clip's first 3 seconds; \"none\" removes them)",
+    "actionClass": "reversible_edit"
+  },
+  {
+    "id": "kalantra.motion.template",
+    "label": "Add Motion Template",
+    "params": "{\"template\":\"hero|lowerThird|plate|callout|bars|progress|banner|subscribe|countdown|logo\",\"seconds\":f64?,\"track\":index?,\"time\":ticks?}",
+    "actionClass": "reversible_edit"
+  },
+  {
+    "id": "kalantra.motion.templates",
+    "label": "List Motion Templates",
+    "params": "{}",
+    "actionClass": "read"
   },
   {
     "id": "kalantra.project.configure",

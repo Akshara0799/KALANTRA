@@ -8,7 +8,7 @@
 //! Each command is one undo step.
 
 use kalantra_geom::Vec2;
-use kalantra_project::graphic::{new_shape_layer, new_text_layer};
+use kalantra_project::graphic::{STROKE_OPTS, new_shape_layer, new_text_layer};
 use kalantra_project::keyframe::cubic_bezier_y_for_x;
 use kalantra_project::{ClipId, EffectInstance, Interpolation, Param, ParamValue};
 use kalantra_time::Tick;
@@ -342,7 +342,7 @@ pub const TEMPLATES: &[MotionTemplate] = &[
         pieces: &[
             text("Word 1", "MAKE", 92.0, true, (250.0, 270.0), Move::Rise, 0.0),
             text("Word 2", "IT", 92.0, true, (460.0, 270.0), Move::Rise, 0.12),
-            text("Word 3", "MOVE", 92.0, true, (680.0, 270.0), Move::Rise, 0.24),
+            text("Word 3", "MOVE", 92.0, true, (664.0, 270.0), Move::Rise, 0.24),
         ],
     },
     MotionTemplate {
@@ -524,6 +524,9 @@ fn layer(piece: &Piece, (w, h): (f64, f64), seconds: f64) -> EffectInstance {
         put(&mut e, "stroke", ParamValue::Bool(true));
         put(&mut e, "stroke_color", rgb(c));
         put(&mut e, "stroke_width", ParamValue::Float(width * k));
+        // the outline runs along the edge, half inside and half outside
+        let center = STROKE_OPTS.iter().position(|o| *o == "Center").unwrap_or(0);
+        put(&mut e, "stroke_type", ParamValue::Choice(center as u32));
     }
     put(&mut e, "opacity", ParamValue::Float(piece.opacity));
     animate(&mut e, piece, (w, h), seconds);
