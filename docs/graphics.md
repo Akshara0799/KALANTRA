@@ -200,6 +200,15 @@ head trim advances the clip's source-in, so a keyframe at media 4 s sits 3 s fro
 after a 1 s head trim). To make an animation follow the intro / outro, keyframe the layer (or the
 graphic's own layer opacity), not the clip effect.
 
+**Animated titles and entrances (page 10, Motion).** `kalantra.motion.template {template, seconds?}`
+adds a ready-made animated title at the playhead (`kalantra.motion.templates` lists them). Its parts are
+ordinary text and shape layers with ordinary layer keyframes, so everything can be edited and the intro
+/ outro above applies to them. `kalantra.motion.entrance {clip?, move, ease, seconds}` animates how any
+clip comes on, on the clip's own Motion and Opacity; it replaces the Position, Scale and Opacity
+keyframes in the clip's first 3 seconds, and `move: "none"` removes them. Easings that keyframes have no
+curve for (Smooth, Overshoot, Spring, Bounce, Expo) are written as a run of keyframes. Each command is
+one undo step.
+
 **Rolls and crawls.** `graphics.setRoll {mode: off | roll | crawlLeft | crawlRight,
 startOffScreen, endOffScreen, prerollFrames, easeInFrames, easeOutFrames, postrollFrames}` (the
 Roll options of Responsive Design – Time) moves the whole graphic: up for a roll, sideways for a

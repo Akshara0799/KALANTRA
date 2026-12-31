@@ -278,11 +278,6 @@ pub struct KalantraUiState {
     pub gemini_key_masked: String,
     #[serde(skip)]
     pub caption_translate_lang: String,
-    pub color_raw_exposure: f32,
-    pub color_raw_contrast: f32,
-    pub color_raw_highlights: f32,
-    pub color_raw_shadows: f32,
-    pub color_raw_wb: f32,
     /// A request for the web page's media-generation script (apps/kalantra-web): API keys and
     /// generation jobs, handed over through localStorage.
     pub web_bridge_request: Option<String>,
@@ -395,11 +390,6 @@ impl Default for KalantraUiState {
             vault_key_masked: String::new(),
             gemini_key_masked: String::new(),
             caption_translate_lang: "es".into(),
-            color_raw_exposure: 0.0,
-            color_raw_contrast: 0.0,
-            color_raw_highlights: 0.0,
-            color_raw_shadows: 0.0,
-            color_raw_wb: 5600.0,
             web_bridge_request: None,
             crop_left: 0.0,
             crop_top: 0.0,
@@ -434,6 +424,84 @@ pub(crate) fn ensure_clip_ready(app: &mut kalantraApp) -> Option<u64> {
         app.ui.status = "Select a clip on the timeline first".into();
     }
     selected
+}
+
+/// Give a widget its automation id, by which `ui.click` and `ui.elements` find it, and a name for screen readers if it
+/// has none.
+pub(crate) fn key(id: &str, response: &egui::Response, label: &str) {
+    response.ctx.accesskit_node_builder(response.id, |node| {
+        node.set_author_id(id.to_owned());
+        if node.label().is_none_or(|name| name.trim().is_empty()) {
+            node.set_label(label.to_owned());
+        }
+    });
+}
+
+/// The clip that has, or would get, `effect`: the first selected one of the effect's kind. With only
+/// the picture of a clip selected, an audio effect goes on the sound linked to it.
+pub(crate) fn effect_target(app: &kalantraApp, effect: &str) -> Option<kalantra_project::ClipId> {
+    let q = app.session.active_sequence()?;
+    let audio = kalantra_project::find_effect(effect)?.kind == kalantra_project::EffectKind::Audio;
+    let kind = if audio { kalantra_project::TrackKind::Audio } else { kalantra_project::TrackKind::Video };
+    let of_kind = |c: &kalantra_project::ClipId| q.find_item(*c).and_then(|(t, _)| q.track(t)).is_some_and(|t| t.kind == kind);
+    let selected = &app.session.state.selection;
+    selected.iter().copied().find(&of_kind).or_else(|| {
+        let link = q.find_item(*selected.first()?)?.1.link?;
+        q.tracks(kind).iter().flat_map(|t| &t.items).find(|it| it.link == Some(link)).map(|it| it.id)
+    })
+}
+
+/// `param` of `effect` on the selected clip, at the playhead. `None` when no clip is selected or it
+/// does not have the effect, so a panel never shows one clip's values and edits another.
+pub(crate) fn selected_param(app: &kalantraApp, effect: &str, param: &str) -> Option<kalantra_project::ParamValue> {
+    let clip = effect_target(app, effect)?;
+    let (_, it) = app.session.active_sequence()?.find_item(clip)?;
+    let last = (it.end() - kalantra_time::Tick(1)).max(it.start);
+    let at = it.effect_time_at(app.session.playhead().clamp(it.start, last));
+    Some(it.effects.iter().find(|e| e.effect == effect)?.param(param)?.value_at(at))
+}
+
+pub(crate) fn selected_float(app: &kalantraApp, effect: &str, param: &str, default: f64) -> f64 {
+    selected_param(app, effect, param).and_then(|v| v.as_f64()).unwrap_or(default)
+}
+
+/// Set parameters of `effect` on the selected clip, adding the effect first if the clip lacks it.
+/// One undo step; with `drag`, every call of the same drag is one step (`begin` on its first call).
+pub(crate) fn set_selected_params(app: &mut kalantraApp, effect: &str, params: &[(&str, serde_json::Value)], drag: Option<&str>, begin: bool) {
+    if ensure_clip_ready(app).is_none() {
+        return;
+    }
+    let Some(target) = effect_target(app, effect) else {
+        app.ui.status = "The selected clip has nothing this effect works on".into();
+        return;
+    };
+    let clip = target.0;
+    let missing = app
+        .session
+        .active_sequence()
+        .and_then(|q| q.find_item(target))
+        .is_some_and(|(_, it)| !it.effects.iter().any(|e| e.effect == effect));
+    let set = |s: &mut kalantra_engine::Session| -> kalantra_engine::Result<()> {
+        if missing {
+            s.execute("effects.apply", json!({"clips": [clip], "effect": effect}))?;
+        }
+        for (i, (param, value)) in params.iter().enumerate() {
+            let mut p = json!({"clip": clip, "effect": effect, "param": param, "value": value});
+            if let Some(key) = drag {
+                p["merge"] = json!(key);
+                p["begin"] = json!(begin && i == 0);
+            }
+            s.execute("effects.setParam", p)?;
+        }
+        Ok(())
+    };
+    let result = match drag {
+        Some(_) if !missing => set(&mut app.session),
+        _ => app.session.edit_group("Change Effect Parameter", set),
+    };
+    if let Err(e) = result {
+        app.ui.status = e.to_string();
+    }
 }
 
 /// Switches to one of the 16 Kalantra pages, keeping `Mode` and workspace synchronized.

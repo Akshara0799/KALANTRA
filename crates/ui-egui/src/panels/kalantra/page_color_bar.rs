@@ -2,8 +2,8 @@
 //! - Top strip with Mode Tabs & Color Space presets (`Rec.709`, `HLG`, `PQ HDR`)
 //! - Upper 3-column studio: Left Video Scopes (RGB Parade + Vectorscope + Luma Waveform) |
 //!   Center Live Program Monitor | Right Color Node Graph + Basic Correction / Tone / Curves
-//! - Middle strip: 5 Colorful Draggable Color Wheels (`LIFT`, `SHADOWS`, `GAMMA`, `GAIN`, `OFFSET`)
-//!   with Reset & live R/G/B readouts wired directly to `lumetri`
+//! - Middle strip: 4 draggable Color Wheels (`LIFT`, `GAMMA`, `GAIN`, `OFFSET`), each with a
+//!   lightness slider, Reset & live R/G/B readouts wired directly to `lumetri`
 //! - Bottom: Live Timeline / Project Bin / Audio Meters dock area.
 
 use egui::{Color32, CornerRadius, Pos2, Rect, RichText, Sense, Stroke, Vec2};
@@ -15,60 +15,81 @@ use crate::kalantraApp;
 use super::{gold_button, royal_button, studio_card};
 
 fn ensure_and_set_lumetri(app: &mut kalantraApp, param: &str, value: serde_json::Value, merge: bool) {
-    let Some(clip) = super::ensure_clip_ready(app) else {
-        return;
-    };
-    let has_lumetri = app
-        .session
-        .active_sequence()
-        .and_then(|q| q.find_item(kalantra_project::ClipId(clip)))
-        .is_some_and(|(_, item)| item.effects.iter().any(|e| e.effect == "lumetri"));
-    if !has_lumetri {
-        let _ = app.session.execute("effects.apply", json!({"clips": [clip], "effect": "lumetri"}));
-    }
-    let _ = app.session.execute("effects.setParam", json!({"clip": clip, "effect": "lumetri", "param": param, "value": value, "merge": merge}));
+    super::set_selected_params(app, "lumetri", &[(param, value)], merge.then_some(param), false);
 }
 
 fn read_lumetri_float(app: &kalantraApp, param: &str, default: f64) -> f64 {
-    let clip = app
-        .session
-        .state
-        .selection
-        .first()
-        .copied()
-        .or_else(|| app.session.active_sequence().and_then(|q| q.video_tracks.iter().flat_map(|t| t.items.iter()).next().map(|i| i.id)));
-    clip.and_then(|cid| app.session.active_sequence().and_then(|q| q.find_item(cid)))
-        .and_then(|(_, it)| it.effects.iter().find(|e| e.effect == "lumetri"))
-        .and_then(|eff| eff.param(param))
-        .and_then(|p| match p.value {
-            kalantra_project::ParamValue::Float(v) => Some(v),
-            _ => None,
-        })
-        .unwrap_or(default)
+    super::selected_float(app, "lumetri", param, default)
 }
 
-fn read_lumetri_point(app: &kalantraApp, param: &str) -> [f64; 2] {
-    let clip = app
-        .session
-        .state
-        .selection
-        .first()
-        .copied()
-        .or_else(|| app.session.active_sequence().and_then(|q| q.video_tracks.iter().flat_map(|t| t.items.iter()).next().map(|i| i.id)));
-    clip.and_then(|cid| app.session.active_sequence().and_then(|q| q.find_item(cid)))
-        .and_then(|(_, it)| it.effects.iter().find(|e| e.effect == "lumetri"))
-        .and_then(|eff| eff.param(param))
-        .and_then(|p| match p.value {
-            kalantra_project::ParamValue::Vec2(v) => Some([v.x, v.y]),
-            _ => None,
-        })
-        .unwrap_or([0.0, 0.0])
+/// The three tonal wheels of `lumetri`: colour and lightness parameter.
+const TONES: [(&str, &str); 3] = [("wheel_shadows", "wheel_shadows_l"), ("wheel_midtones", "wheel_midtones_l"), ("wheel_highlights", "wheel_highlights_l")];
+
+/// A wheel of the strip: one tonal range, or all three together.
+#[derive(Clone, Copy)]
+struct Wheel {
+    title: &'static str,
+    tones: &'static [(&'static str, &'static str)],
+}
+
+/// Offset moves the three tonal wheels by the same amount: what it shows is what they share.
+const WHEELS: [Wheel; 4] = [
+    Wheel { title: "LIFT", tones: TONES.split_at(1).0 },
+    Wheel { title: "GAMMA", tones: TONES.split_at(1).1.split_at(1).0 },
+    Wheel { title: "GAIN", tones: TONES.split_at(2).1 },
+    Wheel { title: "OFFSET", tones: &TONES },
+];
+
+impl Wheel {
+    fn tint(&self, app: &kalantraApp) -> [f64; 2] {
+        let n = self.tones.len() as f64;
+        self.tones.iter().map(|(t, _)| read_tint(app, t)).fold([0.0, 0.0], |a, v| [a[0] + v[0] / n, a[1] + v[1] / n])
+    }
+
+    fn light(&self, app: &kalantraApp) -> f64 {
+        self.tones.iter().map(|(_, l)| read_lumetri_float(app, l, 0.0)).sum::<f64>() / self.tones.len() as f64
+    }
+
+    fn set_tint(&self, app: &mut kalantraApp, to: [f64; 2], drag: Option<&str>, begin: bool) {
+        let from = self.tint(app);
+        let params: Vec<_> = self
+            .tones
+            .iter()
+            .map(|(t, _)| {
+                let v = read_tint(app, t);
+                (*t, json!([(v[0] + to[0] - from[0]).clamp(-1.0, 1.0), (v[1] + to[1] - from[1]).clamp(-1.0, 1.0)]))
+            })
+            .collect();
+        super::set_selected_params(app, "lumetri", &params, drag, begin);
+    }
+
+    fn set_light(&self, app: &mut kalantraApp, to: f64, drag: Option<&str>, begin: bool) {
+        let from = self.light(app);
+        let params: Vec<_> = self.tones.iter().map(|(_, l)| (*l, json!((read_lumetri_float(app, l, 0.0) + to - from).clamp(-100.0, 100.0)))).collect();
+        super::set_selected_params(app, "lumetri", &params, drag, begin);
+    }
+}
+
+fn read_tint(app: &kalantraApp, param: &str) -> [f64; 2] {
+    match super::selected_param(app, "lumetri", param) {
+        Some(kalantra_project::ParamValue::Vec2(v)) => [v.x, v.y],
+        _ => [0.0, 0.0],
+    }
+}
+
+/// How much a wheel position adds to red, green and blue: red is at 0°, green at 120°, blue at 240°.
+fn wheel_channels([x, y]: [f64; 2]) -> [f64; 3] {
+    let len = x.hypot(y).min(1.0);
+    let a = y.atan2(x);
+    let third = std::f64::consts::TAU / 3.0;
+    // adding 0 turns a negative zero into 0, so a neutral wheel reads +0.00
+    [a, a - third, a + third].map(|t| t.cos() * len + 0.0)
 }
 
 fn draw_hue_wheel(ui: &mut egui::Ui, title: &str, rad: f32, offset: [f64; 2]) -> (egui::Response, Pos2) {
     let (wheel_r, r) = ui.allocate_exact_size(Vec2::new(rad * 2.5, rad * 2.5 + 16.0), Sense::click_and_drag());
     let p = ui.painter();
-    let center = Pos2::new(wheel_r.center().x, wheel_r.top() + rad + 6.0);
+    let center = Pos2::new(wheel_r.center().x, wheel_r.top() + rad + 18.0);
     let segs = 32usize;
     for s in 0..segs {
         let a0 = (s as f32 / segs as f32) * std::f32::consts::TAU;
@@ -78,7 +99,8 @@ fn draw_hue_wheel(ui: &mut egui::Ui, title: &str, rad: f32, offset: [f64; 2]) ->
         let g_c = (2.0 - (hue * 6.0 - 2.0).abs()).clamp(0.0, 1.0);
         let b_c = (2.0 - (hue * 6.0 - 4.0).abs()).clamp(0.0, 1.0);
         let col = Color32::from_rgb((r_c * 235.0) as u8, (g_c * 235.0) as u8, (b_c * 235.0) as u8);
-        p.line_segment([center + Vec2::new(a0.cos(), a0.sin()) * rad, center + Vec2::new(a1.cos(), a1.sin()) * rad], Stroke::new(3.6, col));
+        // angles go anticlockwise from red, as the wheel's values do
+        p.line_segment([center + Vec2::new(a0.cos(), -a0.sin()) * rad, center + Vec2::new(a1.cos(), -a1.sin()) * rad], Stroke::new(3.6, col));
     }
     p.circle_filled(center, rad - 3.0, Color32::from_rgb(16, 19, 25));
     p.circle_stroke(center, rad - 3.0, Stroke::new(1.0, Color32::from_rgb(44, 50, 64)));
@@ -118,7 +140,8 @@ pub fn show_full(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
             ui.label(RichText::new("07 · COLOR & SCOPES").strong().size(12.5).color(pal::GOLD_BRIGHT));
             ui.label(RichText::new("⚡ GPU WHEELS").size(9.5).strong().color(Color32::from_rgb(138, 232, 180)));
             ui.separator();
-            for (id, label) in [("wheels", "3-Way Wheels & Primary"), ("curves", "Tone Curves & Parade"), ("hsl", "HSL Secondary"), ("looks", "Film Looks & LUTs")]
+            for (id, label) in
+                [("wheels", "3-Way Wheels & Primary"), ("curves", "Tone Curves & Parade"), ("hsl", "HSL Secondary"), ("looks", "Film Looks & LUTs")]
             {
                 let active = app.ui.kalantra.color_wheels_tab == id;
                 let btn = egui::Button::new(RichText::new(label).size(11.0).strong().color(if active { pal::OBSIDIAN_BG } else { Color32::WHITE }))
@@ -131,17 +154,33 @@ pub fn show_full(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
         });
         ui.add_space(2.0);
         ui.horizontal_wrapped(|ui| {
-            for (lbl, col, val) in [("Boost Sat +30", "saturation", 130.0), ("Warm +20", "temperature", 20.0), ("Cool -20", "temperature", -20.0), ("Vignette", "vignette_amount", -1.4)] {
+            for (lbl, col, val) in [
+                ("Boost Sat +30", "saturation", 130.0),
+                ("Warm +20", "temperature", 20.0),
+                ("Cool -20", "temperature", -20.0),
+                ("Vignette", "vignette_amount", -1.4),
+            ] {
                 if ui.small_button(lbl).clicked() {
                     ensure_and_set_lumetri(app, col, json!(val), false);
                     app.ui.status = format!("Applied {lbl}");
                 }
             }
-            if ui.small_button("Reset Grade").clicked() {
-                for (k, v) in [("exposure", 0.0), ("contrast", 0.0), ("temperature", 0.0), ("tint", 0.0), ("saturation", 100.0), ("highlights", 0.0), ("shadows", 0.0), ("vignette_amount", 0.0)] {
-                    ensure_and_set_lumetri(app, k, json!(v), false);
+            let reset = ui.small_button("Reset Grade");
+            super::key("kalantra.color.resetGrade", &reset, "Reset Grade");
+            if reset.clicked() {
+                let zero = |k| (k, json!(0.0));
+                let mut all: Vec<_> =
+                    ["exposure", "contrast", "temperature", "tint", "highlights", "shadows", "whites", "blacks", "faded_film", "vignette_amount"]
+                        .map(zero)
+                        .into();
+                all.push(("saturation", json!(100.0)));
+                all.push(("look", json!(0)));
+                for (tint, light) in TONES {
+                    all.push((tint, json!([0.0, 0.0])));
+                    all.push((light, json!(0.0)));
                 }
-                app.ui.status = "Reset primary Color Grading parameters".into();
+                super::set_selected_params(app, "lumetri", &all, None, false);
+                app.ui.status = "Reset the grade".into();
             }
             ui.separator();
             for (lbl, id) in [("Rec.709", "Rec. 709"), ("HLG", "Rec. 2100 HLG"), ("PQ HDR", "Rec. 2100 PQ"), ("DV P8.1 Base", "Rec. 2100 PQ")] {
@@ -200,46 +239,27 @@ pub fn show_full(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
         });
         ui.add_space(4.0);
         studio_card(ui, "Basic Correction & Tone", |ui| {
-            ui.horizontal(|ui| {
-                ui.label("Temp:");
-                let resp = ui.add(egui::Slider::new(&mut app.ui.kalantra.color_raw_wb, 2500.0..=9500.0).suffix(" K"));
-                if resp.changed() {
-                    let temp = ((app.ui.kalantra.color_raw_wb - 5600.0) / 40.0).clamp(-100.0, 100.0);
-                    ensure_and_set_lumetri(app, "temperature", json!(temp), true);
-                }
-            });
-            ui.horizontal(|ui| {
-                ui.label("Exposure:");
-                let resp = ui.add(egui::Slider::new(&mut app.ui.kalantra.color_raw_exposure, -4.0..=4.0).suffix(" EV"));
-                if resp.changed() {
-                    ensure_and_set_lumetri(app, "exposure", json!(app.ui.kalantra.color_raw_exposure), true);
-                }
-            });
-            ui.horizontal(|ui| {
-                ui.label("Contrast:");
-                let resp = ui.add(egui::Slider::new(&mut app.ui.kalantra.color_raw_contrast, -100.0..=100.0));
-                if resp.changed() {
-                    ensure_and_set_lumetri(app, "contrast", json!(app.ui.kalantra.color_raw_contrast), true);
-                }
-            });
-            ui.horizontal(|ui| {
-                ui.label("Highlights:");
-                let resp = ui.add(egui::Slider::new(&mut app.ui.kalantra.color_raw_highlights, -100.0..=100.0));
-                if resp.changed() {
-                    ensure_and_set_lumetri(app, "highlights", json!(app.ui.kalantra.color_raw_highlights), true);
-                }
-            });
-            ui.horizontal(|ui| {
-                ui.label("Shadows:");
-                let resp = ui.add(egui::Slider::new(&mut app.ui.kalantra.color_raw_shadows, -100.0..=100.0));
-                if resp.changed() {
-                    ensure_and_set_lumetri(app, "shadows", json!(app.ui.kalantra.color_raw_shadows), true);
-                }
-            });
+            // each slider shows the selected clip's own value
+            for (label, param, range, suffix, scale, base) in [
+                ("Temp:", "temperature", 2500.0..=9500.0, " K", 40.0, 5600.0),
+                ("Exposure:", "exposure", -4.0..=4.0, " EV", 1.0, 0.0),
+                ("Contrast:", "contrast", -100.0..=100.0, "", 1.0, 0.0),
+                ("Highlights:", "highlights", -100.0..=100.0, "", 1.0, 0.0),
+                ("Shadows:", "shadows", -100.0..=100.0, "", 1.0, 0.0),
+            ] {
+                ui.horizontal(|ui| {
+                    let name = ui.label(label);
+                    let mut v = read_lumetri_float(app, param, 0.0) * scale + base;
+                    let resp = ui.add(egui::Slider::new(&mut v, range).suffix(suffix)).labelled_by(name.id);
+                    if resp.changed() {
+                        super::set_selected_params(app, "lumetri", &[(param, json!((v - base) / scale))], Some(param), resp.drag_started());
+                    }
+                });
+            }
         });
     });
 
-    // 3. Middle Strip: 5 Large Draggable Wheels / Curves / HSL / Film Looks
+    // 3. Middle Strip: 4 Large Draggable Wheels / Curves / HSL / Film Looks
     ui.painter().rect_filled(wheels_rect, CornerRadius::ZERO, pal::PANEL_BLACK);
     ui.painter().line_segment(
         [Pos2::new(wheels_rect.left(), wheels_rect.top()), Pos2::new(wheels_rect.right(), wheels_rect.top())],
@@ -281,10 +301,14 @@ fn show_wheels_panel(app: &mut kalantraApp, ui: &mut egui::Ui) {
             ui.horizontal(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut app.ui.kalantra.color_look_name).hint_text("Save custom look…").desired_width(140.0));
                 if royal_button(ui, "Save Look").clicked() && !app.ui.kalantra.color_look_name.trim().is_empty() {
-                    let _ = app
-                        .session
-                        .execute("kalantra.color.saveLook", json!({"name": app.ui.kalantra.color_look_name, "exposure": app.ui.kalantra.color_raw_exposure}));
-                    app.ui.kalantra.color_look_name.clear();
+                    let mut look = json!({"name": app.ui.kalantra.color_look_name});
+                    for (param, default) in [("exposure", 0.0), ("contrast", 0.0), ("temperature", 0.0), ("tint", 0.0), ("saturation", 100.0)] {
+                        look[param] = json!(read_lumetri_float(app, param, default));
+                    }
+                    match app.session.execute("kalantra.color.saveLook", look) {
+                        Ok(_) => app.ui.kalantra.color_look_name.clear(),
+                        Err(e) => app.ui.status = e.to_string(),
+                    }
                 }
                 for look in app.session.project.studio.color_looks.clone().iter().rev().take(5) {
                     if ui.button(format!("★ {}", look.name)).clicked() {
@@ -299,9 +323,7 @@ fn show_wheels_panel(app: &mut kalantraApp, ui: &mut egui::Ui) {
             let mut h_sat = read_lumetri_float(app, "hsl_sat", 110.0);
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new("HSL Secondary Qualifier:").strong().color(pal::ROYAL_BLUE_BRIGHT));
-                for (lbl, hue, range, sat) in
-                    [("Skin Tones", 22.0, 28.0, 110.0), ("Sky Blue", 205.0, 35.0, 130.0), ("Foliage", 125.0, 40.0, 125.0)]
-                {
+                for (lbl, hue, range, sat) in [("Skin Tones", 22.0, 28.0, 110.0), ("Sky Blue", 205.0, 35.0, 130.0), ("Foliage", 125.0, 40.0, 125.0)] {
                     if royal_button(ui, lbl).clicked() {
                         ensure_and_set_lumetri(app, "hsl_on", json!(true), false);
                         ensure_and_set_lumetri(app, "hsl_hue", json!(hue), true);
@@ -344,7 +366,10 @@ fn show_wheels_panel(app: &mut kalantraApp, ui: &mut egui::Ui) {
                 p.rect_filled(cr, CornerRadius::same(4), Color32::from_rgb(14, 17, 23));
                 p.rect_stroke(cr, CornerRadius::same(4), Stroke::new(1.0, pal::BORDER_ROYAL), egui::StrokeKind::Inside);
                 // Diagonal identity line
-                p.line_segment([Pos2::new(cr.left() + 6.0, cr.bottom() - 6.0), Pos2::new(cr.right() - 6.0, cr.top() + 6.0)], Stroke::new(0.8, Color32::from_rgb(56, 62, 76)));
+                p.line_segment(
+                    [Pos2::new(cr.left() + 6.0, cr.bottom() - 6.0), Pos2::new(cr.right() - 6.0, cr.top() + 6.0)],
+                    Stroke::new(0.8, Color32::from_rgb(56, 62, 76)),
+                );
                 let mut pts = Vec::with_capacity(25);
                 for i in 0..=24 {
                     let x = i as f32 / 24.0;
@@ -402,40 +427,41 @@ fn show_wheels_panel(app: &mut kalantraApp, ui: &mut egui::Ui) {
         _ => {
             egui::ScrollArea::horizontal().id_salt("kalantra.color.wheels").show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    let rad = ((ui.available_width() / 5.0 - 54.0) * 0.44).clamp(44.0, 62.0);
-                    for (title, tint_param, luma_param) in [
-                        ("LIFT", "wheel_shadows", "wheel_shadows_l"),
-                        ("SHADOWS", "wheel_shadows", "shadows"),
-                        ("GAMMA", "wheel_midtones", "wheel_midtones_l"),
-                        ("GAIN", "wheel_highlights", "wheel_highlights_l"),
-                        ("OFFSET", "wheel_midtones", "exposure"),
-                    ] {
-                        let cur_pt = read_lumetri_point(app, tint_param);
-                        let cur_luma = read_lumetri_float(app, luma_param, 0.0);
-                        let (r, center) = draw_hue_wheel(ui, title, rad, cur_pt);
+                    let rad = ((ui.available_width() / 4.0 - 96.0) * 0.44).clamp(44.0, 62.0);
+                    for wheel in WHEELS {
+                        let title = wheel.title;
+                        let tint = wheel.tint(app);
+                        let (r, center) = draw_hue_wheel(ui, title, rad, tint);
+                        super::key(&format!("kalantra.color.wheel.{title}"), &r, title);
                         if (r.clicked() || r.dragged())
                             && let Some(pos) = r.interact_pointer_pos()
                         {
-                            let dx = ((pos.x - center.x) / rad).clamp(-1.0, 1.0);
-                            let dy = ((center.y - pos.y) / rad).clamp(-1.0, 1.0);
-                            if title == "OFFSET" || title == "SHADOWS" {
-                                ensure_and_set_lumetri(app, luma_param, json!(if title == "OFFSET" { dy * 1.5 } else { dy * 40.0 }), true);
-                            } else {
-                                ensure_and_set_lumetri(app, tint_param, json!([dx, dy]), true);
-                            }
+                            // the puck follows the pointer to the rim of the wheel and no further
+                            let v = Vec2::new(pos.x - center.x, center.y - pos.y) / (rad - 6.0);
+                            let v = v / v.length().max(1.0);
+                            wheel.set_tint(app, [f64::from(v.x), f64::from(v.y)], Some(title), r.drag_started() || r.clicked());
                         }
                         ui.vertical(|ui| {
-                            ui.add_space(18.0);
-                            if ui.small_button("↺").on_hover_text(format!("Reset {title}")).clicked() {
-                                if title == "OFFSET" || title == "SHADOWS" {
-                                    ensure_and_set_lumetri(app, luma_param, json!(0.0), false);
-                                } else {
-                                    ensure_and_set_lumetri(app, tint_param, json!([0.0, 0.0]), false);
-                                }
+                            ui.add_space(14.0);
+                            for ((name, v), col) in ["R", "G", "B"].into_iter().zip(wheel_channels(tint)).zip([
+                                Color32::from_rgb(230, 100, 100),
+                                Color32::from_rgb(100, 215, 130),
+                                Color32::from_rgb(100, 170, 240),
+                            ]) {
+                                ui.label(RichText::new(format!("{name} {v:+.2}")).size(9.5).color(col));
                             }
-                            ui.label(RichText::new(format!("X {:+.2}", cur_pt[0])).size(9.0).color(Color32::from_rgb(230, 100, 100)));
-                            ui.label(RichText::new(format!("Y {:+.2}", cur_pt[1])).size(9.0).color(Color32::from_rgb(100, 215, 130)));
-                            ui.label(RichText::new(format!("L {:+.1}", cur_luma)).size(9.0).color(Color32::from_rgb(100, 170, 240)));
+                            let mut light = wheel.light(app);
+                            let resp = ui.add(egui::DragValue::new(&mut light).range(-100.0..=100.0).speed(0.5).max_decimals(1).prefix("Light "));
+                            super::key(&format!("kalantra.color.wheel.{title}.light"), &resp, "Light");
+                            if resp.changed() {
+                                wheel.set_light(app, light, Some(&format!("{title} light")), resp.drag_started());
+                            }
+                            let reset = ui.small_button("Reset").on_hover_text(format!("Reset {title}"));
+                            super::key(&format!("kalantra.color.wheel.{title}.reset"), &reset, "Reset");
+                            if reset.clicked() {
+                                let zero: Vec<_> = wheel.tones.iter().flat_map(|(t, l)| [(*t, json!([0.0, 0.0])), (*l, json!(0.0))]).collect();
+                                super::set_selected_params(app, "lumetri", &zero, None, false);
+                            }
                         });
                         ui.add_space(8.0);
                     }

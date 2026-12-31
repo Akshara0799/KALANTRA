@@ -4607,6 +4607,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::script_commands::commands());
     v.extend(crate::marker_find::commands());
     v.extend(crate::kalantra::commands());
+    v.extend(crate::kalantra_motion::commands());
     // Edit ▸ Label ▸ <colour>, Paste Attributes, subclips, Video / Audio Options, Replace With Clip…
     // and their menu order
     crate::clip_ops::apply_layout(&mut v);

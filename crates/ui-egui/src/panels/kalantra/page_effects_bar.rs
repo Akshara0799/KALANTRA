@@ -1,6 +1,7 @@
 //! Page 06 — Pro Effects, Transitions, Keying, GPU FX & Macros Studio Bar:
 //! Animated looping preview tiles so users visually preview every effect/transition
-//! before applying it to the active clip.
+//! before applying it to the active clip. Transitions go to the selected clips' cuts, or to the cut
+//! at the playhead, with the length and alignment set in the strip.
 
 use std::time::Duration;
 
@@ -20,6 +21,62 @@ fn apply(app: &mut kalantraApp, effect: &str) {
         Ok(_) => app.ui.status = format!("Applied {effect} to clip #{clip}"),
         Err(e) => app.ui.status = e.to_string(),
     }
+}
+
+/// Length (frames) and alignment of the next transition.
+#[derive(Clone, Copy)]
+struct TransitionSettings {
+    frames: i64,
+    align: &'static str,
+}
+
+impl Default for TransitionSettings {
+    fn default() -> Self {
+        Self { frames: 24, align: "center" }
+    }
+}
+
+fn transition_settings_id() -> egui::Id {
+    egui::Id::unique("kalantra.effects.transition")
+}
+
+fn is_audio_transition(id: &str) -> bool {
+    kalantra_project::find_effect(id).is_some_and(|d| d.kind == kalantra_project::EffectKind::AudioTransition)
+}
+
+fn apply_transition(app: &mut kalantraApp, ui: &egui::Ui, label: &str, id: &str) {
+    let set: TransitionSettings = ui.data(|d| d.get_temp(transition_settings_id())).unwrap_or_default();
+    let cmd = if is_audio_transition(id) { "sequence.applyAudioTransition" } else { "sequence.applyVideoTransition" };
+    app.ui.status = match app.session.execute(cmd, json!({"effect": id, "frames": set.frames, "align": set.align})) {
+        Ok(_) => format!("Added {label}, {} frames", set.frames),
+        Err(e) => e.to_string(),
+    };
+}
+
+fn transition_controls(ui: &mut egui::Ui) {
+    let id = transition_settings_id();
+    let mut set: TransitionSettings = ui.data(|d| d.get_temp(id)).unwrap_or_default();
+    ui.vertical(|ui| {
+        ui.horizontal(|ui| {
+            let name = ui.label("Length");
+            let r = ui.add(egui::DragValue::new(&mut set.frames).range(1..=600).suffix(" frames")).labelled_by(name.id);
+            super::key("kalantra.effects.length", &r, "Length");
+        });
+        ui.label("At the cut");
+        ui.horizontal(|ui| {
+            for (align, label) in [("start", "Start"), ("center", "Center"), ("end", "End")] {
+                let r = ui.selectable_value(&mut set.align, align, label);
+                super::key(&format!("kalantra.effects.align.{align}"), &r, label);
+            }
+        });
+    });
+    ui.data_mut(|d| d.insert_temp(id, set));
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Tile {
+    Effect { gpu: bool },
+    Transition,
 }
 
 fn gpu_chip(ui: &mut egui::Ui, text: &str) {
@@ -42,12 +99,12 @@ fn paint_effect_preview(p: &egui::Painter, rect: Rect, id: &str, phase: f32) {
 
     // Base frame A
     cp.rect_filled(rect, CornerRadius::same(4), bg_a);
-    cp.circle_filled(Pos2::new(rect.left() + rect.width() * 0.30, rect.top() + rect.height() * 0.38), 11.0, Color32::from_rgba_unmultiplied(110, 178, 255, 135));
-    cp.rect_filled(
-        Rect::from_min_max(Pos2::new(rect.left(), rect.bottom() - 15.0), rect.max),
-        CornerRadius::ZERO,
-        Color32::from_rgb(18, 28, 46),
+    cp.circle_filled(
+        Pos2::new(rect.left() + rect.width() * 0.30, rect.top() + rect.height() * 0.38),
+        11.0,
+        Color32::from_rgba_unmultiplied(110, 178, 255, 135),
     );
+    cp.rect_filled(Rect::from_min_max(Pos2::new(rect.left(), rect.bottom() - 15.0), rect.max), CornerRadius::ZERO, Color32::from_rgb(18, 28, 46));
 
     match id {
         "cross_dissolve" | "film_dissolve" => {
@@ -135,7 +192,11 @@ fn paint_effect_preview(p: &egui::Painter, rect: Rect, id: &str, phase: f32) {
                 let seed2 = ((k as f32 * 91.7 + phase * 13.7).cos() * 21345.2).fract().abs();
                 let x = rect.left() + seed * rect.width();
                 let y = rect.top() + seed2 * rect.height();
-                cp.rect_filled(Rect::from_center_size(Pos2::new(x, y), Vec2::splat(2.5)), CornerRadius::ZERO, Color32::from_rgba_unmultiplied(255, 255, 255, 145));
+                cp.rect_filled(
+                    Rect::from_center_size(Pos2::new(x, y), Vec2::splat(2.5)),
+                    CornerRadius::ZERO,
+                    Color32::from_rgba_unmultiplied(255, 255, 255, 145),
+                );
             }
         }
         "black_white" | "posterize" | "invert" | "color_pass" => {
@@ -165,11 +226,20 @@ fn paint_effect_preview(p: &egui::Painter, rect: Rect, id: &str, phase: f32) {
             cp.add(egui::Shape::line(pts, Stroke::new(2.2, pal::GOLD_BRIGHT)));
         }
         "vignette" => {
-            cp.rect_stroke(rect.shrink(3.0), CornerRadius::same(4), Stroke::new(8.0 * (0.4 + 0.6 * t), Color32::from_rgba_unmultiplied(0, 0, 0, 195)), egui::StrokeKind::Inside);
+            cp.rect_stroke(
+                rect.shrink(3.0),
+                CornerRadius::same(4),
+                Stroke::new(8.0 * (0.4 + 0.6 * t), Color32::from_rgba_unmultiplied(0, 0, 0, 195)),
+                egui::StrokeKind::Inside,
+            );
         }
         "ultra_key" | "luma_key" => {
             cp.rect_filled(rect, CornerRadius::same(4), Color32::from_rgb(24, 148, 72));
-            cp.rect_filled(Rect::from_min_size(Pos2::new(rect.left() + t * rect.width() * 0.6, rect.top()), rect.size()), CornerRadius::ZERO, Color32::from_rgb(38, 46, 62));
+            cp.rect_filled(
+                Rect::from_min_size(Pos2::new(rect.left() + t * rect.width() * 0.6, rect.top()), rect.size()),
+                CornerRadius::ZERO,
+                Color32::from_rgb(38, 46, 62),
+            );
             cp.circle_filled(c, 10.0, pal::GOLD_BRIGHT);
         }
         _ => {
@@ -187,7 +257,7 @@ fn paint_effect_preview(p: &egui::Painter, rect: Rect, id: &str, phase: f32) {
     p.rect_stroke(rect, CornerRadius::same(4), Stroke::new(1.0, Color32::from_rgb(54, 66, 86)), egui::StrokeKind::Inside);
 }
 
-fn preview_tile(app: &mut kalantraApp, ui: &mut egui::Ui, label: &str, id: &str, is_gpu: bool, phase: f32) {
+fn preview_tile(app: &mut kalantraApp, ui: &mut egui::Ui, label: &str, id: &str, tile: Tile, phase: f32) {
     let selected_id = egui::Id::unique("kalantra.effects.selected");
     let sel: String = ui.ctx().data_mut(|d| d.get_temp(selected_id)).unwrap_or_default();
     let is_sel = sel == id;
@@ -197,18 +267,37 @@ fn preview_tile(app: &mut kalantraApp, ui: &mut egui::Ui, label: &str, id: &str,
     let hovered = resp.hovered();
 
     let p = ui.painter();
-    p.rect_filled(rect, CornerRadius::same(6), if is_sel { Color32::from_rgb(32, 38, 54) } else if hovered { Color32::from_rgb(26, 31, 44) } else { pal::PANEL_BLACK });
+    p.rect_filled(
+        rect,
+        CornerRadius::same(6),
+        if is_sel {
+            Color32::from_rgb(32, 38, 54)
+        } else if hovered {
+            Color32::from_rgb(26, 31, 44)
+        } else {
+            pal::PANEL_BLACK
+        },
+    );
     p.rect_stroke(
         rect,
         CornerRadius::same(6),
-        Stroke::new(if is_sel { 1.4 } else { 1.0 }, if is_sel { pal::GOLD } else if hovered { pal::ROYAL_BLUE_BRIGHT } else { Color32::from_rgb(42, 50, 66) }),
+        Stroke::new(
+            if is_sel { 1.4 } else { 1.0 },
+            if is_sel {
+                pal::GOLD
+            } else if hovered {
+                pal::ROYAL_BLUE_BRIGHT
+            } else {
+                Color32::from_rgb(42, 50, 66)
+            },
+        ),
         egui::StrokeKind::Inside,
     );
 
     let thumb = Rect::from_min_size(rect.min + Vec2::new(5.0, 5.0), Vec2::new(rect.width() - 10.0, 48.0));
     paint_effect_preview(p, thumb, id, phase);
 
-    if is_gpu {
+    if tile == (Tile::Effect { gpu: true }) {
         let badge = Rect::from_min_size(Pos2::new(thumb.right() - 26.0, thumb.top() + 3.0), Vec2::new(23.0, 12.0));
         p.rect_filled(badge, CornerRadius::same(3), Color32::from_rgba_unmultiplied(16, 48, 34, 220));
         p.text(badge.center(), egui::Align2::CENTER_CENTER, "GPU", egui::FontId::proportional(7.5), Color32::from_rgb(138, 232, 180));
@@ -223,12 +312,18 @@ fn preview_tile(app: &mut kalantraApp, ui: &mut egui::Ui, label: &str, id: &str,
         if is_sel { pal::GOLD_BRIGHT } else { Color32::WHITE },
     );
 
-    if resp.clicked() {
+    super::key(&format!("kalantra.effects.tile.{id}"), &resp, label);
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, is_sel, label));
+    let hint = match tile {
+        Tile::Effect { .. } => format!("{label}: click to apply to the selected clip"),
+        Tile::Transition => format!("{label}: click to add at the selected clips' cuts, or at the cut under the playhead"),
+    };
+    if resp.on_hover_text(hint).clicked() {
         ui.ctx().data_mut(|d| d.insert_temp(selected_id, id.to_string()));
-        apply(app, id);
-    }
-    if resp.on_hover_text(format!("{label} — click to preview & apply to active clip")).double_clicked() {
-        apply(app, id);
+        match tile {
+            Tile::Effect { .. } => apply(app, id),
+            Tile::Transition => apply_transition(app, ui, label, id),
+        }
     }
 }
 
@@ -261,7 +356,9 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
             let btn = egui::Button::new(RichText::new(label).size(11.0).strong().color(if active { pal::OBSIDIAN_BG } else { Color32::WHITE }))
                 .fill(if active { pal::GOLD } else { Color32::from_rgb(26, 30, 40) })
                 .corner_radius(CornerRadius::same(4));
-            if ui.add(btn).clicked() {
+            let r = ui.add(btn);
+            super::key(&format!("kalantra.effects.tab.{id}"), &r, label);
+            if r.clicked() {
                 app.ui.kalantra.effects_cat_tab = id.into();
             }
         }
@@ -301,7 +398,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                         ("Sharpen", "sharpen", true),
                     ] {
                         if matches_q(lbl, eff) {
-                            preview_tile(app, ui, lbl, eff, is_gpu, phase);
+                            preview_tile(app, ui, lbl, eff, Tile::Effect { gpu: is_gpu }, phase);
                         }
                     }
                 }
@@ -320,7 +417,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                         ("Channel Mix", "channel_mix", true),
                     ] {
                         if matches_q(lbl, eff) {
-                            preview_tile(app, ui, lbl, eff, is_gpu, phase);
+                            preview_tile(app, ui, lbl, eff, Tile::Effect { gpu: is_gpu }, phase);
                         }
                     }
                 }
@@ -336,7 +433,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                         ("Median Smooth", "median", false),
                     ] {
                         if matches_q(lbl, eff) {
-                            preview_tile(app, ui, lbl, eff, is_gpu, phase);
+                            preview_tile(app, ui, lbl, eff, Tile::Effect { gpu: is_gpu }, phase);
                         }
                     }
                 }
@@ -355,7 +452,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                         ("Flip V", "vertical_flip", true),
                     ] {
                         if matches_q(lbl, eff) {
-                            preview_tile(app, ui, lbl, eff, is_gpu, phase);
+                            preview_tile(app, ui, lbl, eff, Tile::Effect { gpu: is_gpu }, phase);
                         }
                     }
                 }
@@ -379,9 +476,13 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                 "macros" => {
                     ui.add(egui::TextEdit::singleline(&mut app.ui.kalantra.effect_macro_name).hint_text("Macro name…").desired_width(160.0));
                     if gold_button(ui, "Save Current Stack as Macro").clicked() && !app.ui.kalantra.effect_macro_name.trim().is_empty() {
-                        let _ = app.session.execute("kalantra.effects.saveMacro", json!({"name": app.ui.kalantra.effect_macro_name}));
-                        app.ui.status = format!("Saved effect macro '{}'", app.ui.kalantra.effect_macro_name);
-                        app.ui.kalantra.effect_macro_name.clear();
+                        match app.session.execute("kalantra.effects.saveMacro", json!({"name": app.ui.kalantra.effect_macro_name})) {
+                            Ok(_) => {
+                                app.ui.status = format!("Saved effect macro '{}'", app.ui.kalantra.effect_macro_name);
+                                app.ui.kalantra.effect_macro_name.clear();
+                            }
+                            Err(e) => app.ui.status = e.to_string(),
+                        }
                     }
                     for mac in app.session.project.studio.effect_macros.clone() {
                         if matches_q(&mac.name, &mac.name) && royal_button(ui, &mac.name).clicked() {
@@ -392,6 +493,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                     }
                 }
                 _ => {
+                    transition_controls(ui);
                     for (lbl, tr) in [
                         ("Cross Dissolve", "cross_dissolve"),
                         ("Dip to Black", "dip_to_black"),
@@ -406,7 +508,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui) {
                         ("Audio Power", "constant_power"),
                     ] {
                         if matches_q(lbl, tr) {
-                            preview_tile(app, ui, lbl, tr, false, phase);
+                            preview_tile(app, ui, lbl, tr, Tile::Transition, phase);
                         }
                     }
                 }

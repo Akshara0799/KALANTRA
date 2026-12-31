@@ -29,6 +29,7 @@ pub mod graphic_templates;
 pub mod graphics;
 pub mod interchange;
 pub mod kalantra;
+pub mod kalantra_motion;
 pub mod keyboard;
 mod keyframe_move;
 pub mod marker_color_commands;
@@ -1945,6 +1946,8 @@ mod interchange_auto_points_tests;
 mod interchange_bin_tests;
 #[cfg(test)]
 mod job_spawn_tests;
+#[cfg(test)]
+mod kalantra_motion_tests;
 #[cfg(test)]
 mod keyboard_tests;
 #[cfg(test)]

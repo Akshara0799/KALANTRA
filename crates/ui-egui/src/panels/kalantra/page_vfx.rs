@@ -16,6 +16,19 @@ use crate::kalantraApp;
 
 use super::{gold_button, royal_button, studio_card};
 
+/// What a node does, as the colour and name of the strip on its left edge.
+fn node_category(kind: VfxNodeKind) -> (Color32, &'static str) {
+    match kind {
+        VfxNodeKind::MediaIn | VfxNodeKind::MediaOut => (pal::GOLD, "In / Out"),
+        VfxNodeKind::Transform | VfxNodeKind::LensDistort => (Color32::from_rgb(120, 200, 230), "Move & Warp"),
+        VfxNodeKind::ColorCorrect => (Color32::from_rgb(240, 130, 110), "Color"),
+        VfxNodeKind::GaussianBlur | VfxNodeKind::Glow | VfxNodeKind::DepthBlur => (Color32::from_rgb(190, 140, 240), "Blur & Glow"),
+        VfxNodeKind::ChromaKey | VfxNodeKind::PolygonMask => (Color32::from_rgb(88, 168, 255), "Key & Mask"),
+        VfxNodeKind::Merge => (Color32::from_rgb(98, 224, 146), "Merge"),
+        VfxNodeKind::Camera3D | VfxNodeKind::Light3D => (Color32::from_rgb(235, 200, 120), "3D"),
+    }
+}
+
 pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
     let mode_key = egui::Id::unique("kalantra.vfx.mode");
     let mut mode: String = ui.ctx().data_mut(|d| d.get_temp(mode_key)).unwrap_or_else(|| "compositor".into());
@@ -101,7 +114,10 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
     let Some(clip) = selected_clip else {
         let mut empty_ui = ui.new_child(egui::UiBuilder::new().max_rect(body_r.shrink(18.0)));
         studio_card(&mut empty_ui, "Initialize VFX & 3D Studio Plate", |ui| {
-            ui.label(RichText::new("No clip on V1 yet — create a starter studio plate to launch both Compositor (Node Graph) and 3D Scene (Viewport).").color(Color32::LIGHT_GRAY));
+            ui.label(
+                RichText::new("No clip on V1 yet — create a starter studio plate to launch both Compositor (Node Graph) and 3D Scene (Viewport).")
+                    .color(Color32::LIGHT_GRAY),
+            );
             ui.add_space(6.0);
             if gold_button(ui, "⚡ Create Plate & Open Studio").clicked()
                 && let Some(cid) = super::ensure_clip_ready(app)
@@ -157,8 +173,20 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
 
     ui.painter().rect_filled(Rect::from_min_size(v1_r.min, Vec2::new(v1_r.width(), badge_h)), CornerRadius::ZERO, Color32::from_rgb(18, 22, 30));
     ui.painter().rect_filled(Rect::from_min_size(v2_r.min, Vec2::new(v2_r.width(), badge_h)), CornerRadius::ZERO, Color32::from_rgb(18, 22, 30));
-    ui.painter().text(Pos2::new(v1_r.left() + 8.0, v1_r.top() + 10.0), egui::Align2::LEFT_CENTER, format!("[1] LEFT VIEWER · {v1_lbl}"), egui::FontId::proportional(10.0), pal::GOLD_BRIGHT);
-    ui.painter().text(Pos2::new(v2_r.left() + 8.0, v2_r.top() + 10.0), egui::Align2::LEFT_CENTER, format!("[2] RIGHT VIEWER · {v2_lbl}"), egui::FontId::proportional(10.0), pal::ROYAL_BLUE_BRIGHT);
+    ui.painter().text(
+        Pos2::new(v1_r.left() + 8.0, v1_r.top() + 10.0),
+        egui::Align2::LEFT_CENTER,
+        format!("[1] LEFT VIEWER · {v1_lbl}"),
+        egui::FontId::proportional(10.0),
+        pal::GOLD_BRIGHT,
+    );
+    ui.painter().text(
+        Pos2::new(v2_r.left() + 8.0, v2_r.top() + 10.0),
+        egui::Align2::LEFT_CENTER,
+        format!("[2] RIGHT VIEWER · {v2_lbl}"),
+        egui::FontId::proportional(10.0),
+        pal::ROYAL_BLUE_BRIGHT,
+    );
 
     crate::panels::monitor::show(app, ui, v1_mon, crate::panels::monitor::Which::Source);
     crate::panels::monitor::show(app, ui, v2_mon, crate::panels::monitor::Which::Program);
@@ -168,13 +196,7 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
     insp_ui.set_clip_rect(insp_r.shrink(2.0));
     insp_ui.vertical(|ui| {
         ui.horizontal_wrapped(|ui| {
-            for (id, label) in [
-                ("Nodes", "Node"),
-                ("FX", "Effect Controls"),
-                ("chroma", "Chroma Key"),
-                ("Tracker", "Tracker"),
-                ("Roto/3D", "Masks & AOV"),
-            ] {
+            for (id, label) in [("Nodes", "Node"), ("FX", "Effect Controls"), ("chroma", "Chroma Key"), ("Tracker", "Tracker"), ("Roto/3D", "Masks & AOV")] {
                 if ui.selectable_label(app.ui.kalantra.vfx_tab == id, RichText::new(label).size(10.5)).clicked() {
                     app.ui.kalantra.vfx_tab = id.into();
                 }
@@ -302,18 +324,37 @@ pub fn show(app: &mut kalantraApp, ui: &mut egui::Ui, rect: Rect) {
         let border = if selected { pal::GOLD_BRIGHT } else { Color32::from_rgb(66, 76, 98) };
         painter.rect_filled(r, CornerRadius::same(6), fill);
         painter.rect_stroke(r, CornerRadius::same(6), Stroke::new(if selected { 1.8 } else { 1.0 }, border), egui::StrokeKind::Inside);
+        let (category, category_name) = node_category(node.kind);
+        painter.rect_filled(
+            Rect::from_min_max(r.min + Vec2::new(1.0, 6.0), Pos2::new(r.left() + 4.0, r.bottom() - 6.0)),
+            CornerRadius::same(2),
+            if node.enabled { category } else { category.gamma_multiply(0.35) },
+        );
+        resp.on_hover_text(format!("{category_name}: {}", node.kind.label()));
         // Color-coded sockets: Gold (BG input), Blue (Mask input top), Green (Output right)
         painter.circle_filled(Pos2::new(r.left(), r.center().y), 4.0, pal::GOLD);
         painter.circle_filled(Pos2::new(r.center().x, r.top()), 3.4, Color32::from_rgb(88, 168, 255));
         painter.circle_filled(Pos2::new(r.right(), r.center().y), 4.0, Color32::from_rgb(98, 224, 146));
-        painter.text(r.center() - Vec2::new(0.0, 5.0), egui::Align2::CENTER_CENTER, &node.label, egui::FontId::proportional(11.0), if node.enabled { Color32::WHITE } else { Color32::GRAY });
+        painter.text(
+            r.center() - Vec2::new(0.0, 5.0),
+            egui::Align2::CENTER_CENTER,
+            &node.label,
+            egui::FontId::proportional(11.0),
+            if node.enabled { Color32::WHITE } else { Color32::GRAY },
+        );
         let tag = match (is_v1, is_v2) {
             (true, true) => " [1·2]",
             (true, false) => " [1]",
             (false, true) => " [2]",
             _ => "",
         };
-        painter.text(r.center() + Vec2::new(0.0, 10.0), egui::Align2::CENTER_CENTER, format!("{}{tag}", node.kind.label()), egui::FontId::proportional(9.0), if is_v1 || is_v2 { pal::GOLD_BRIGHT } else { Color32::GRAY });
+        painter.text(
+            r.center() + Vec2::new(0.0, 10.0),
+            egui::Align2::CENTER_CENTER,
+            format!("{}{tag}", node.kind.label()),
+            egui::FontId::proportional(9.0),
+            if is_v1 || is_v2 { pal::GOLD_BRIGHT } else { Color32::GRAY },
+        );
     }
     if moved {
         let proj = std::sync::Arc::make_mut(&mut app.session.project);
