@@ -165,6 +165,24 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 
+# The browser build (`cargo xtask web`): tuned for size, because static hosts limit an upload
+# (docs/web.md). The code that decodes, mixes and composites keeps full optimisation.
+[profile.release-web]
+inherits = "release"
+opt-level = "s"
+
+[profile.release-web.package.craft-video]
+opt-level = 3
+
+[profile.release-web.package.craft-audio]
+opt-level = 3
+
+[profile.release-web.package.kalantra-audio-dsp]
+opt-level = 3
+
+[profile.release-web.package.kalantra-render]
+opt-level = 3
+
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 [patch.crates-io]
 # BEGIN port-kit framework overrides

@@ -7,7 +7,7 @@ static site in `kalantra-web-<version>/`:
 |---|---|
 | `index.html` | The page. It loads everything through relative URLs. |
 | `kalantra_web.js` | wasm-bindgen glue (generated, ES module) |
-| `kalantra_web_bg.wasm` | The app, about 13 MB, or 5 MB with compression |
+| `kalantra_web_bg.wasm` | The app, about 80 MB, or 27 MB with gzip |
 | `kalantra-cjk-sc.otf`, `kalantra-cjk-sc.LICENSE.txt` | The Simplified Chinese interface font, fetched when Chinese is chosen (OFL 1.1) |
 | `_headers`, `.htaccess` | Sample header rules for Netlify/Cloudflare Pages and Apache |
 
@@ -23,13 +23,21 @@ bucket. The assets carry a content
 hash in their URL (`index.html` loads them with `?v=<build hash>`), so they can be cached
 forever. Only `index.html` needs revalidation.
 
+## Upload limits
+
+A plain Git build on a static host does not produce this site: it needs Rust and the wasm-bindgen
+CLI. Build it with `cargo xtask web` and upload `target/web/dist`, which also holds the
+`vercel.json` header rules. Check the host's limits first: as of January 2027, Vercel's free plan
+takes 100 MB per command-line upload, and Cloudflare Pages takes 25 MiB per file, which the app
+is over.
+
 ## Required server settings
 
 - **MIME type:** serve `.wasm` as `application/wasm`. Browsers refuse to stream-compile it under
   any other type, and the app then loads slowly or not at all. Serve `.js` as `text/javascript`.
   Most hosts already do both. For nginx, check that `mime.types` has `application/wasm wasm;`.
 - **Compression:** turn on gzip or Brotli for `.wasm`, `.js` and `.html`. That takes the
-  download from about 13 MB to about 5 MB. You can also precompress (`brotli -k *.wasm`) and let
+  download from about 80 MB to about 27 MB. You can also precompress (`brotli -k *.wasm`) and let
   the server send `Content-Encoding: br`.
 - **Caching:** `Cache-Control: public, max-age=31536000, immutable` on the `.wasm` and `.js`
   files (their URLs carry the build hash), and `no-cache` on `index.html`. `index.html` must not
