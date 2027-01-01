@@ -14,7 +14,7 @@ fallback). It is a static site: one `.wasm`, its `wasm-bindgen` JavaScript glue,
 | wasm-opt (optional) | any recent binaryen | `brew install binaryen`; used by `cargo xtask web` when found |
 
 ```sh
-cargo xtask web                 # release build → target/web/dist (index.html, kalantra_web.js, kalantra_web_bg.wasm, …)
+cargo xtask web                 # size-optimised release build (profile `release-web`) → target/web/dist (index.html, kalantra_web.js, kalantra_web_bg.wasm, …)
 cargo xtask web --dev           # unoptimised build (faster to compile, slow to run)
 cargo xtask web --serve 8765    # build, then serve dist on http://127.0.0.1:8765/
 cargo xtask serve 8765          # refresh static web/ files and serve existing dist without recompiling wasm

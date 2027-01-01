@@ -441,7 +441,7 @@ fn web(args: &[String]) -> Result<(), String> {
     }
     let dev = args.iter().any(|a| a == "--dev");
     let serve = args.iter().position(|a| a == "--serve").map(|i| args.get(i + 1).and_then(|p| p.parse::<u16>().ok()).unwrap_or(8765));
-    let profile = if dev { "dev" } else { "release" };
+    let profile = if dev { "dev" } else { "release-web" };
     let mut build = Command::new(env!("CARGO"));
     build.args(["build", "--target", "wasm32-unknown-unknown", "-p", "kalantra-web", "--profile", profile]);
     run(&mut build)?;
@@ -456,7 +456,7 @@ fn web(args: &[String]) -> Result<(), String> {
             v.trim()
         ));
     }
-    let dir = if dev { "debug" } else { "release" };
+    let dir = if dev { "debug" } else { "release-web" };
     let wasm = target_dir().join("wasm32-unknown-unknown").join(dir).join("kalantra_web.wasm");
     let dist = target_dir().join("web").join("dist");
     let _ = std::fs::remove_dir_all(&dist);
@@ -472,6 +472,10 @@ fn web(args: &[String]) -> Result<(), String> {
             .arg("-o")
             .arg(&opt))?;
         std::fs::rename(&opt, &bg).map_err(|e| e.to_string())?;
+    }
+    if !dev {
+        // Function names are only for debugging, and about a fifth of the file.
+        strip_wasm_name_section(&bg)?;
     }
     // index.html loads the glue and the wasm with `?v=<hash of this build>`: hosts cache them as
     // immutable (packaging/web/_headers), so a new build must change their URLs.
